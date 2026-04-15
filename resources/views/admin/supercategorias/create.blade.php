@@ -1,0 +1,50 @@
+@extends('layouts.admin')
+
+@section('content')
+    {{-- Titulo --}}
+    <h1> Creacion de Categorías </h1>
+    <hr>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Llene los campos del formulario</h4>
+                </div>
+                <div class="card-body">
+                    <form action="{{ url('admin/supercategorias/create') }}" method="POST">
+                        @csrf
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="nombre">Nombre(*)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-card-text"></i></i></span>
+                                        <input type="text" name="nombre" id="nombre" class="form-control"
+                                            value="{{ old('nombre') }}" placeholder="Nombre de la Categoría" maxlength="25"
+                                            required>
+                                    </div>
+                                    @error('nombre')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+
+                        <br>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <a href="{{ url('admin/supercategorias') }}" class="btn btn-secondary"><i
+                                            class="bi bi-x-lg"></i>
+                                        Cancelar</a>
+                                    <button type="submit" class="btn btn-success"><i class="bi bi-floppy"></i> Crear nueva
+                                        categoria</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection

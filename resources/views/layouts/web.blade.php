@@ -1,0 +1,858 @@
+@php
+    $ajuste = \App\Models\Ajuste::first() ?? '';
+@endphp
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>{{ $ajuste->nombre }}</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+
+    <!-- Favicons -->
+    <link href="{{ asset('storage/' . $ajuste->logo) }}" rel="icon">
+    <link href="{{ asset('storage/' . $ajuste->logo) }}" rel="apple-touch-icon">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="{{ asset('/assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('/assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+    <link href="{{ asset('/assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('/assets/vendor/aos/aos.css') }}" rel="stylesheet">
+    <link href="{{ asset('/assets/vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('/assets/vendor/drift-zoom/drift-basic.css') }}" rel="stylesheet">
+
+    <!-- Main CSS File -->
+    <link href="{{ asset('assets/css/main.css') }}" rel="stylesheet">
+
+
+
+
+    {{-- Mis CSS --}}
+
+
+
+    {{-- sweet alert --}}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <!-- =======================================================
+  * Template Name: NiceShop
+  * Template URL: https://bootstrapmade.com/niceshop-bootstrap-ecommerce-template/
+  * Updated: Aug 26 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+
+    <header id="header" class="header sticky-top">
+
+
+        <!-- Main Header -->
+        <div class="main-header">
+            <div class="container-fluid container-xl">
+                <div class="d-flex py-3 align-items-center justify-content-between">
+
+                    <!-- Logo -->
+                    <a href="{{ url('/') }}" class="logo d-flex align-items-center">
+
+                        {{-- <img src="{{ asset('storage/' . $ajuste->logo) }}" alt=" > --}}
+                        <h1 class="sitename">{{ $ajuste->nombre }}</h1>
+                    </a>
+
+                    <!-- Search -->
+                    <form class="search-form desktop-search-form" method="GET" action="{{ url('/buscar') }}">
+                        <div class="input-group">
+                            <input type="text" class="form-control" value="{{ $query ?? '' }}" name="producto"
+                                placeholder="Buscador">
+                            <button class="btn" type="submit">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Actions -->
+                    <div class="header-actions d-flex align-items-center justify-content-end">
+
+                        <!-- Mobile Search Toggle -->
+                        <button class="header-action-btn mobile-search-toggle d-xl-none" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#mobileSearch" aria-expanded="false"
+                            aria-controls="mobileSearch">
+                            <i class="bi bi-search"></i>
+                        </button>
+
+                        <!-- Cuenta -->
+                        <div class="dropdown account-dropdown">
+                            <button class="header-action-btn" data-bs-toggle="dropdown">
+                                <i class="bi bi-person"></i> {{ Auth::user()->name ?? '' }}
+                            </button>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-header">
+                                    <h6>Bienvenido a <span class="sitename">{{ $ajuste->nombre }}</span></h6>
+
+                                </div>
+                                <div class="dropdown-body">
+                                    <a class="dropdown-item d-flex align-items-center" href="account.html">
+                                        <i class="bi bi-person-circle me-2"></i>
+                                        <span>Mi perfil</span>
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="account.html">
+                                        <i class="bi bi-bag-check me-2"></i>
+                                        <span>Mis pedidos</span>
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="{{ url('/favoritos') }}">
+                                        <i class="bi bi-heart me-2"></i>
+                                        <span>Favoritos</span>
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="account.html">
+                                        <i class="bi bi-gear me-2"></i>
+                                        <span>Ajustes</span>
+                                    </a>
+                                </div>
+                                <div class="dropdown-footer">
+                                    @if (Auth::check())
+                                        <form method="POST" action="{{ route('logout') }}">
+                                            @csrf
+                                            <button type="submit" class="btn btn-outline-danger w-100">
+                                                Cerrar sesión
+                                            </button>
+                                        </form>
+                                    @else
+                                        <a href="{{ url('/web/login') }}" class="btn btn-primary w-100 mb-2">Iniciar
+                                            sesión</a>
+                                        <a href="{{ url('/web/registro') }}"
+                                            class="btn btn-outline-primary w-100">Registrarse</a>
+                                    @endif
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- favoritos -->
+                        <a href="{{ url('/favoritos') }}" class="header-action-btn d-none d-md-block">
+                            <i class="bi bi-heart"></i>
+                            @php
+                                if (Auth::check()) {
+                                    $cantidad_favoritos = \App\Models\ProductoFavorito::where(
+                                        'usuario_id',
+                                        Auth::id(),
+                                    )->count();
+                                }
+                            @endphp
+                            <span class="badge">{{ $cantidad_favoritos ?? '0' }}</span>
+                        </a>
+
+                        <!-- Carrito -->
+                        <a href="{{ url('/carrito') }}" class="header-action-btn">
+                            <i class="bi bi-cart3"></i>
+                            @php
+                                if (Auth::check()) {
+                                    $cantidad_carritos = \App\Models\Carrito::where('usuario_id', Auth::id())->count();
+                                }
+                            @endphp
+                            <span class="badge">{{ $cantidad_carritos ?? '0' }}</span>
+                        </a>
+
+                        <!-- Mobile Navigation Toggle -->
+                        <i class="mobile-nav-toggle d-xl-none bi bi-list me-0"></i>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="header-nav">
+            <div class="container-fluid container-xl position-relative">
+                <nav id="navmenu" class="navmenu">
+                    <ul>
+                        <li><a href="{{ url('/') }}" class="active">Inicio</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="category.html">Category</a></li>
+                        <li><a href="product-details.html">Product Details</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="checkout.html">Checkout</a></li>
+                        <li class="dropdown"><a href="#"><span>Dropdown</span> <i
+                                    class="bi bi-chevron-down toggle-dropdown"></i></a>
+                            <ul>
+                                <li><a href="#">Dropdown 1</a></li>
+                                <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i
+                                            class="bi bi-chevron-down toggle-dropdown"></i></a>
+                                    <ul>
+                                        <li><a href="#">Deep Dropdown 1</a></li>
+                                        <li><a href="#">Deep Dropdown 2</a></li>
+                                        <li><a href="#">Deep Dropdown 3</a></li>
+                                        <li><a href="#">Deep Dropdown 4</a></li>
+                                        <li><a href="#">Deep Dropdown 5</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="#">Dropdown 2</a></li>
+                                <li><a href="#">Dropdown 3</a></li>
+                                <li><a href="#">Dropdown 4</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Products Mega Menu 1 -->
+                        <li class="products-megamenu-1"><a href="#"><span>Megamenu 1</span> <i
+                                    class="bi bi-chevron-down toggle-dropdown"></i></a>
+
+                            <!-- Products Mega Menu 1 Mobile View -->
+                            <ul class="mobile-megamenu">
+
+                                <li><a href="#">Featured Products</a></li>
+                                <li><a href="#">New Arrivals</a></li>
+                                <li><a href="#">Sale Items</a></li>
+
+                                <li class="dropdown"><a href="#"><span>Clothing</span> <i
+                                            class="bi bi-chevron-down toggle-dropdown"></i></a>
+                                    <ul>
+                                        <li><a href="#">Men's Wear</a></li>
+                                        <li><a href="#">Women's Wear</a></li>
+                                        <li><a href="#">Kids Collection</a></li>
+                                        <li><a href="#">Sportswear</a></li>
+                                        <li><a href="#">Accessories</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="dropdown"><a href="#"><span>Electronics</span> <i
+                                            class="bi bi-chevron-down toggle-dropdown"></i></a>
+                                    <ul>
+                                        <li><a href="#">Smartphones</a></li>
+                                        <li><a href="#">Laptops</a></li>
+                                        <li><a href="#">Audio Devices</a></li>
+                                        <li><a href="#">Smart Home</a></li>
+                                        <li><a href="#">Accessories</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="dropdown"><a href="#"><span>Home &amp; Living</span> <i
+                                            class="bi bi-chevron-down toggle-dropdown"></i></a>
+                                    <ul>
+                                        <li><a href="#">Furniture</a></li>
+                                        <li><a href="#">Decor</a></li>
+                                        <li><a href="#">Kitchen</a></li>
+                                        <li><a href="#">Bedding</a></li>
+                                        <li><a href="#">Lighting</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="dropdown"><a href="#"><span>Beauty</span> <i
+                                            class="bi bi-chevron-down toggle-dropdown"></i></a>
+                                    <ul>
+                                        <li><a href="#">Skincare</a></li>
+                                        <li><a href="#">Makeup</a></li>
+                                        <li><a href="#">Haircare</a></li>
+                                        <li><a href="#">Fragrances</a></li>
+                                        <li><a href="#">Personal Care</a></li>
+                                    </ul>
+                                </li>
+
+                            </ul><!-- End Products Mega Menu 1 Mobile View -->
+
+                            <!-- Products Mega Menu 1 Desktop View -->
+                            <div class="desktop-megamenu">
+
+                                <div class="megamenu-tabs">
+                                    <ul class="nav nav-tabs" id="productMegaMenuTabs" role="tablist">
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link active" id="featured-tab" data-bs-toggle="tab"
+                                                data-bs-target="#featured-content-1862" type="button"
+                                                aria-selected="true" role="tab">Featured</button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="new-tab" data-bs-toggle="tab"
+                                                data-bs-target="#new-content-1862" type="button"
+                                                aria-selected="false" tabindex="-1" role="tab">New
+                                                Arrivals</button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="sale-tab" data-bs-toggle="tab"
+                                                data-bs-target="#sale-content-1862" type="button"
+                                                aria-selected="false" tabindex="-1" role="tab">Sale</button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="category-tab" data-bs-toggle="tab"
+                                                data-bs-target="#category-content-1862" type="button"
+                                                aria-selected="false" tabindex="-1"
+                                                role="tab">Categories</button>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- Tabs Content -->
+                                <div class="megamenu-content tab-content">
+
+                                    <!-- Featured Tab -->
+                                    <div class="tab-pane fade show active" id="featured-content-1862" role="tabpanel"
+                                        aria-labelledby="featured-tab">
+                                        <div class="product-grid">
+                                            <div class="product-card">
+                                                <div class="product-image">
+                                                    <img src="assets/img/product/product-1.webp"
+                                                        alt="Featured Product" loading="lazy">
+                                                </div>
+                                                <div class="product-info">
+                                                    <h5>Premium Headphones</h5>
+                                                    <p class="price">$129.99</p>
+                                                    <a href="#" class="btn-view">View Product</a>
+                                                </div>
+                                            </div>
+                                            <div class="product-card">
+                                                <div class="product-image">
+                                                    <img src="assets/img/product/product-2.webp"
+                                                        alt="Featured Product" loading="lazy">
+                                                </div>
+                                                <div class="product-info">
+                                                    <h5>Smart Watch</h5>
+                                                    <p class="price">$199.99</p>
+                                                    <a href="#" class="btn-view">View Product</a>
+                                                </div>
+                                            </div>
+                                            <div class="product-card">
+                                                <div class="product-image">
+                                                    <img src="assets/img/product/product-3.webp"
+                                                        alt="Featured Product" loading="lazy">
+                                                </div>
+                                                <div class="product-info">
+                                                    <h5>Wireless Earbuds</h5>
+                                                    <p class="price">$89.99</p>
+                                                    <a href="#" class="btn-view">View Product</a>
+                                                </div>
+                                            </div>
+                                            <div class="product-card">
+                                                <div class="product-image">
+                                                    <img src="assets/img/product/product-4.webp"
+                                                        alt="Featured Product" loading="lazy">
+                                                </div>
+                                                <div class="product-info">
+                                                    <h5>Bluetooth Speaker</h5>
+                                                    <p class="price">$79.99</p>
+                                                    <a href="#" class="btn-view">View Product</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- New Arrivals Tab -->
+                                    <div class="tab-pane fade" id="new-content-1862" role="tabpanel"
+                                        aria-labelledby="new-tab">
+                                        <div class="product-grid">
+                                            <div class="product-card">
+                                                <div class="product-image">
+                                                    <img src="assets/img/product/product-5.webp" alt="New Arrival"
+                                                        loading="lazy">
+                                                    <span class="badge-new">New</span>
+                                                </div>
+                                                <div class="product-info">
+                                                    <h5>Fitness Tracker</h5>
+                                                    <p class="price">$69.99</p>
+                                                    <a href="#" class="btn-view">View Product</a>
+                                                </div>
+                                            </div>
+                                            <div class="product-card">
+                                                <div class="product-image">
+                                                    <img src="assets/img/product/product-6.webp" alt="New Arrival"
+                                                        loading="lazy">
+                                                    <span class="badge-new">New</span>
+                                                </div>
+                                                <div class="product-info">
+                                                    <h5>Wireless Charger</h5>
+                                                    <p class="price">$39.99</p>
+                                                    <a href="#" class="btn-view">View Product</a>
+                                                </div>
+                                            </div>
+                                            <div class="product-card">
+                                                <div class="product-image">
+                                                    <img src="assets/img/product/product-7.webp" alt="New Arrival"
+                                                        loading="lazy">
+                                                    <span class="badge-new">New</span>
+                                                </div>
+                                                <div class="product-info">
+                                                    <h5>Smart Bulb Set</h5>
+                                                    <p class="price">$49.99</p>
+                                                    <a href="#" class="btn-view">View Product</a>
+                                                </div>
+                                            </div>
+                                            <div class="product-card">
+                                                <div class="product-image">
+                                                    <img src="assets/img/product/product-8.webp" alt="New Arrival"
+                                                        loading="lazy">
+                                                    <span class="badge-new">New</span>
+                                                </div>
+                                                <div class="product-info">
+                                                    <h5>Portable Power Bank</h5>
+                                                    <p class="price">$59.99</p>
+                                                    <a href="#" class="btn-view">View Product</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Sale Tab -->
+                                    <div class="tab-pane fade" id="sale-content-1862" role="tabpanel"
+                                        aria-labelledby="sale-tab">
+                                        <div class="product-grid">
+                                            <div class="product-card">
+                                                <div class="product-image">
+                                                    <img src="assets/img/product/product-9.webp" alt="Sale Product"
+                                                        loading="lazy">
+                                                    <span class="badge-sale">-30%</span>
+                                                </div>
+                                                <div class="product-info">
+                                                    <h5>Wireless Keyboard</h5>
+                                                    <p class="price"><span class="original-price">$89.99</span>
+                                                        $62.99</p>
+                                                    <a href="#" class="btn-view">View Product</a>
+                                                </div>
+                                            </div>
+                                            <div class="product-card">
+                                                <div class="product-image">
+                                                    <img src="assets/img/product/product-10.webp" alt="Sale Product"
+                                                        loading="lazy">
+                                                    <span class="badge-sale">-25%</span>
+                                                </div>
+                                                <div class="product-info">
+                                                    <h5>Gaming Mouse</h5>
+                                                    <p class="price"><span class="original-price">$59.99</span>
+                                                        $44.99</p>
+                                                    <a href="#" class="btn-view">View Product</a>
+                                                </div>
+                                            </div>
+                                            <div class="product-card">
+                                                <div class="product-image">
+                                                    <img src="assets/img/product/product-11.webp" alt="Sale Product"
+                                                        loading="lazy">
+                                                    <span class="badge-sale">-40%</span>
+                                                </div>
+                                                <div class="product-info">
+                                                    <h5>Desk Lamp</h5>
+                                                    <p class="price"><span class="original-price">$49.99</span>
+                                                        $29.99</p>
+                                                    <a href="#" class="btn-view">View Product</a>
+                                                </div>
+                                            </div>
+                                            <div class="product-card">
+                                                <div class="product-image">
+                                                    <img src="assets/img/product/product-12.webp" alt="Sale Product"
+                                                        loading="lazy">
+                                                    <span class="badge-sale">-20%</span>
+                                                </div>
+                                                <div class="product-info">
+                                                    <h5>USB-C Hub</h5>
+                                                    <p class="price"><span class="original-price">$39.99</span>
+                                                        $31.99</p>
+                                                    <a href="#" class="btn-view">View Product</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Categories Tab -->
+                                    <div class="tab-pane fade" id="category-content-1862" role="tabpanel"
+                                        aria-labelledby="category-tab">
+                                        <div class="category-grid">
+                                            <div class="category-column">
+                                                <h4>Clothing</h4>
+                                                <ul>
+                                                    <li><a href="#">Men's Wear</a></li>
+                                                    <li><a href="#">Women's Wear</a></li>
+                                                    <li><a href="#">Kids Collection</a></li>
+                                                    <li><a href="#">Sportswear</a></li>
+                                                    <li><a href="#">Accessories</a></li>
+                                                </ul>
+                                            </div>
+                                            <div class="category-column">
+                                                <h4>Electronics</h4>
+                                                <ul>
+                                                    <li><a href="#">Smartphones</a></li>
+                                                    <li><a href="#">Laptops</a></li>
+                                                    <li><a href="#">Audio Devices</a></li>
+                                                    <li><a href="#">Smart Home</a></li>
+                                                    <li><a href="#">Accessories</a></li>
+                                                </ul>
+                                            </div>
+                                            <div class="category-column">
+                                                <h4>Home &amp; Living</h4>
+                                                <ul>
+                                                    <li><a href="#">Furniture</a></li>
+                                                    <li><a href="#">Decor</a></li>
+                                                    <li><a href="#">Kitchen</a></li>
+                                                    <li><a href="#">Bedding</a></li>
+                                                    <li><a href="#">Lighting</a></li>
+                                                </ul>
+                                            </div>
+                                            <div class="category-column">
+                                                <h4>Beauty</h4>
+                                                <ul>
+                                                    <li><a href="#">Skincare</a></li>
+                                                    <li><a href="#">Makeup</a></li>
+                                                    <li><a href="#">Haircare</a></li>
+                                                    <li><a href="#">Fragrances</a></li>
+                                                    <li><a href="#">Personal Care</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div><!-- End Products Mega Menu 1 Desktop View -->
+
+                        </li><!-- End Products Mega Menu 1 -->
+
+
+                        <!-- Products Mega Menu 2 -->
+                        <li class="products-megamenu-2"><a href="#"><span>Megamenu 2</span> <i
+                                    class="bi bi-chevron-down toggle-dropdown"></i></a>
+
+                            <!-- Products Mega Menu 2 Mobile View -->
+                            <ul class="mobile-megamenu">
+
+                                <li><a href="#">Women</a></li>
+                                <li><a href="#">Men</a></li>
+                                <li><a href="#">Kids'</a></li>
+
+                                <li class="dropdown"><a href="#"><span>Clothing</span> <i
+                                            class="bi bi-chevron-down toggle-dropdown"></i></a>
+                                    <ul>
+                                        <li><a href="#">Shirts &amp; Tops</a></li>
+                                        <li><a href="#">Coats &amp; Outerwear</a></li>
+                                        <li><a href="#">Underwear</a></li>
+                                        <li><a href="#">Sweatshirts</a></li>
+                                        <li><a href="#">Dresses</a></li>
+                                        <li><a href="#">Swimwear</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="dropdown"><a href="#"><span>Shoes</span> <i
+                                            class="bi bi-chevron-down toggle-dropdown"></i></a>
+                                    <ul>
+                                        <li><a href="#">Boots</a></li>
+                                        <li><a href="#">Sandals</a></li>
+                                        <li><a href="#">Heels</a></li>
+                                        <li><a href="#">Loafers</a></li>
+                                        <li><a href="#">Slippers</a></li>
+                                        <li><a href="#">Oxfords</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="dropdown"><a href="#"><span>Accessories</span> <i
+                                            class="bi bi-chevron-down toggle-dropdown"></i></a>
+                                    <ul>
+                                        <li><a href="#">Handbags</a></li>
+                                        <li><a href="#">Eyewear</a></li>
+                                        <li><a href="#">Hats</a></li>
+                                        <li><a href="#">Watches</a></li>
+                                        <li><a href="#">Jewelry</a></li>
+                                        <li><a href="#">Belts</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="dropdown"><a href="#"><span>Specialty Sizes</span> <i
+                                            class="bi bi-chevron-down toggle-dropdown"></i></a>
+                                    <ul>
+                                        <li><a href="#">Plus Size</a></li>
+                                        <li><a href="#">Petite</a></li>
+                                        <li><a href="#">Wide Shoes</a></li>
+                                        <li><a href="#">Narrow Shoes</a></li>
+                                    </ul>
+                                </li>
+
+                            </ul><!-- End Products Mega Menu 2 Mobile View -->
+
+                            <!-- Products Mega Menu 2 Desktop View -->
+                            <div class="desktop-megamenu">
+
+                                <!-- Tabs Navigation - Supercategorías -->
+                                <div class="megamenu-tabs">
+                                    <ul class="nav nav-tabs" role="tablist">
+                                        @foreach ($supercategorias as $index => $supercategoria)
+                                            <li class="nav-item" role="presentation">
+                                                <button class="nav-link {{ $index === 0 ? 'active' : '' }}"
+                                                    id="{{ Str::slug($supercategoria->nombre) }}-tab"
+                                                    data-bs-toggle="tab"
+                                                    data-bs-target="#{{ Str::slug($supercategoria->nombre) }}-content"
+                                                    type="button" role="tab"
+                                                    aria-selected="{{ $index === 0 ? 'true' : 'false' }}">
+                                                    {{ strtoupper($supercategoria->nombre) }}
+                                                </button>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                                <!-- /Tabs Navigation -->
+
+                                <!-- Tabs Content -->
+                                <div class="megamenu-content tab-content">
+                                    @foreach ($supercategorias as $index => $supercategoria)
+                                        <div class="tab-pane fade {{ $index === 0 ? 'show active' : '' }}"
+                                            id="{{ Str::slug($supercategoria->nombre) }}-content" role="tabpanel"
+                                            aria-labelledby="{{ Str::slug($supercategoria->nombre) }}-tab">
+
+                                            <div class="category-layout">
+                                                <div class="categories-section">
+                                                    <div class="category-headers">
+                                                        @foreach ($supercategoria->subcategorias as $subcategoria)
+                                                            <h4>{{ $subcategoria->nombre }}</h4>
+                                                        @endforeach
+                                                    </div>
+
+                                                    <div class="category-links">
+                                                        @foreach ($supercategoria->subcategorias as $subcategoria)
+                                                            <div class="link-row">
+
+                                                                <!-- Nombre de la subcategoría -->
+                                                                @foreach ($subcategoria->categorias as $categoria)
+                                                                    <a href="#">{{ $categoria->nombre }}</a>
+                                                                @endforeach
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+
+                                                </div>
+
+                                                <!-- Featured section (opcional) -->
+                                                <div class="featured-section">
+                                                    <div class="featured-image">
+                                                        <img src="assets/img/product/product-f-1.webp"
+                                                            alt="{{ $supercategoria->nombre }} Collection">
+                                                        <div class="featured-content">
+                                                            <h3>{{ $supercategoria->nombre }}<br>Collection</h3>
+                                                            <a href="#" class="btn-shop">Shop now</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    @endforeach
+                                </div>
+
+                            </div>
+                            <!-- End Products Mega Menu 2 Desktop View -->
+
+                        </li><!-- End Products Mega Menu 2 -->
+
+                        @role('SUPER ADMINISTRADOR|ADMINISTRADOR')
+                            <li><a href="{{ url('/admin') }}">Panel admin</a></li>
+                        @endrole
+
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Mobile Search Form -->
+        <div class="collapse" id="mobileSearch">
+            <div class="container">
+                <form class="search-form">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search for products">
+                        <button class="btn" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="main">
+
+        @yield('content')
+
+    </main>
+
+
+
+    <footer id="footer" class="footer dark-background">
+        <div class="footer-main">
+            <div class="container">
+                <div class="row gy-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="footer-widget footer-about">
+                            <a href="index.html" class="logo">
+                                <span class="sitename">NiceShop</span>
+                            </a>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in nibh vehicula,
+                                facilisis magna ut, consectetur lorem. Proin eget tortor risus.</p>
+
+                            <div class="social-links mt-4">
+                                <h5>Connect With Us</h5>
+                                <div class="social-icons">
+                                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                                    <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                                    <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                                    <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+                                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="footer-widget">
+                            <h4>Shop</h4>
+                            <ul class="footer-links">
+                                <li><a href="category.html">New Arrivals</a></li>
+                                <li><a href="category.html">Bestsellers</a></li>
+                                <li><a href="category.html">Women's Clothing</a></li>
+                                <li><a href="category.html">Men's Clothing</a></li>
+                                <li><a href="category.html">Accessories</a></li>
+                                <li><a href="category.html">Sale</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="footer-widget">
+                            <h4>Support</h4>
+                            <ul class="footer-links">
+                                <li><a href="support.html">Help Center</a></li>
+                                <li><a href="account.html">Order Status</a></li>
+                                <li><a href="shiping-info.html">Shipping Info</a></li>
+                                <li><a href="return-policy.html">Returns &amp; Exchanges</a></li>
+                                <li><a href="#">Size Guide</a></li>
+                                <li><a href="contact.html">Contact Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="footer-widget">
+                            <h4>Contact Information</h4>
+                            <div class="footer-contact">
+                                <div class="contact-item">
+                                    <i class="bi bi-geo-alt"></i>
+                                    <span>123 Fashion Street, New York, NY 10001</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="bi bi-telephone"></i>
+                                    <span>+1 (555) 123-4567</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="bi bi-envelope"></i>
+                                    <span>hello@example.com</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="bi bi-clock"></i>
+                                    <span>Monday-Friday: 9am-6pm<br>Saturday: 10am-4pm<br>Sunday: Closed</span>
+                                </div>
+                            </div>
+
+                            <div class="app-buttons mt-4">
+                                <a href="#" class="app-btn">
+                                    <i class="bi bi-apple"></i>
+                                    <span>App Store</span>
+                                </a>
+                                <a href="#" class="app-btn">
+                                    <i class="bi bi-google-play"></i>
+                                    <span>Google Play</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row gy-3 align-items-center">
+                    <div class="col-lg-6 col-md-12">
+                        <div class="copyright">
+                            <p>© <span>Copyright</span> <strong class="sitename">NiceShop</strong>. All Rights
+                                Reserved.</p>
+                        </div>
+                        <div class="credits mt-1">
+                            <!-- All the links in the footer should remain intact. -->
+                            <!-- You can delete the links only if you've purchased the pro version. -->
+                            <!-- Licensing information: https://bootstrapmade.com/license/ -->
+                            <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+                            Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 col-md-12">
+                        <div
+                            class="d-flex flex-wrap justify-content-lg-end justify-content-center align-items-center gap-4">
+                            <div class="payment-methods">
+                                <div class="payment-icons">
+                                    <i class="bi bi-credit-card" aria-label="Credit Card"></i>
+                                    <i class="bi bi-paypal" aria-label="PayPal"></i>
+                                    <i class="bi bi-apple" aria-label="Apple Pay"></i>
+                                    <i class="bi bi-google" aria-label="Google Pay"></i>
+                                    <i class="bi bi-shop" aria-label="Shop Pay"></i>
+                                    <i class="bi bi-cash" aria-label="Cash on Delivery"></i>
+                                </div>
+                            </div>
+
+                            <div class="legal-links">
+                                <a href="tos.html">Terms</a>
+                                <a href="privacy.html">Privacy</a>
+                                <a href="tos.html">Cookies</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Top -->
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+            class="bi bi-arrow-up-short"></i></a>
+
+    <!-- Preloader -->
+    <div id="preloader"></div>
+
+    <!-- Vendor JS Files -->
+    <script src="{{ asset('/assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('/assets/vendor/php-email-form/validate.js') }}"></script>
+    <script src="{{ asset('/assets/vendor/swiper/swiper-bundle.min.js') }}"></script>
+    <script src="{{ asset('/assets/vendor/aos/aos.js') }}"></script>
+    <script src="{{ asset('/assets/vendor/glightbox/js/glightbox.min.js') }}"></script>
+    <script src="{{ asset('/assets/vendor/drift-zoom/Drift.min.js') }}"></script>
+    <script src="{{ asset('/assets/vendor/purecounter/purecounter_vanilla.js') }}"></script>
+
+
+
+
+    {{-- Swiper
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> --}}
+
+    {{-- Main JS --}}
+    <script src="{{ asset('assets/js/main.js') }}"></script>
+
+    {{-- App --}}
+    <script src="{{ asset('assets/js/app.js') }}"></script>
+
+
+    {{-- Sweet Alert --}}
+    @if (($mensaje = Session::get('mensaje')) && ($icono = Session::get('icono')))
+        <script>
+            Swal.fire({
+                title: "{{ $mensaje }}",
+                icon: "{{ $icono }}",
+                draggable: true
+            });
+        </script>
+    @endif
+
+</body>
+
+</html>

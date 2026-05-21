@@ -580,7 +580,7 @@
                                         </div>
                                     @empty
                                         <div class="col-12">
-                                            <p class="text-center">No se encontraron productos disponibles.</p>
+                                            <p class="text-center fs-1">No se encontraron productos disponibles.</p>
                                         </div>
                                     @endforelse
                                 </div>
@@ -729,15 +729,29 @@
                             const parser = new DOMParser();
                             const doc = parser.parseFromString(html, 'text/html');
 
-                            // Reemplazamos únicamente los fragmentos dinámicos
+                            // Reemplazamos los fragmentos dinámicos (Grilla, Etiquetas y Paginación)
                             document.getElementById('grilla-productos').innerHTML = doc.getElementById(
                                 'grilla-productos').innerHTML;
                             document.getElementById('contenedor-etiquetas').innerHTML = doc.getElementById(
                                 'contenedor-etiquetas').innerHTML;
 
+                            // Reemplazamos la sección de paginación para actualizar los números activos
+                            const paginationControl = document.getElementById('category-pagination');
+                            const incomingPagination = doc.getElementById('category-pagination');
+                            if (paginationControl && incomingPagination) {
+                                paginationControl.innerHTML = incomingPagination.innerHTML;
+                            }
+
                             // Refrescar las animaciones AOS de la plantilla para los nuevos productos
                             if (typeof AOS !== 'undefined') {
                                 AOS.refresh();
+                            }
+
+                            // Volver a inicializar los tooltips de Bootstrap si se usan en la grilla
+                            if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+                                const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+                                [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(
+                                    tooltipTriggerEl));
                             }
                         })
                         .catch(error => console.error('Error al filtrar:', error));
@@ -746,7 +760,12 @@
                 // 1. ESCUCHAR SELECTS (Precio y Ordenamiento)
                 form.querySelectorAll('select').forEach(select => {
                     select.removeAttribute('onchange'); // Quitamos el comportamiento antiguo de recarga
-                    select.addEventListener('change', filtrarTienda);
+                    select.addEventListener('change', function() {
+                        // Al alterar un filtro manual, reseteamos la paginación a la página 1
+                        const pageInput = form.querySelector('input[name="page"]');
+                        if (pageInput) pageInput.value = '1';
+                        filtrarTienda();
+                    });
                 });
 
                 // 2. BUSCADOR EN TIEMPO REAL (Espera 400ms tras dejar de escribir)
@@ -754,33 +773,59 @@
                     let timeout = null;
                     searchInput.addEventListener('input', function() {
                         clearTimeout(timeout);
+                        // Al escribir una búsqueda, reiniciamos el paginador a la página 1
+                        const pageInput = form.querySelector('input[name="page"]');
+                        if (pageInput) pageInput.value = '1';
+
                         timeout = setTimeout(() => {
                             filtrarTienda();
                         }, 400);
                     });
                 }
 
-                // 3. ENLACES DE CATEGORÍAS Y ELIMINAR FILTROS (Sin recargar)
+                // 3. ENLACES DE CATEGORÍAS, FILTROS Y PAGINACIÓN (Sin recargar)
                 document.addEventListener('click', function(e) {
                     const link = e.target.closest('a');
-                    if (link && link.href.includes('/tienda')) {
+
+                    // Verificamos si es un enlace válido de la tienda o un link de paginación numérico (?page=)
+                    if (link && (link.href.includes('/tienda') || link.href.includes('page='))) {
                         e.preventDefault(); // Detener recarga de página
 
                         const urlObj = new URL(link.href);
+                        const page = urlObj.searchParams.get('page');
 
-                        // Seteamos o eliminamos inputs ocultos en el formulario principal
+                        // Si el link trae un número de página, se lo inyectamos temporalmente al formulario
+                        let pageInput = form.querySelector('input[name="page"]');
+                        if (page) {
+                            if (!pageInput) {
+                                pageInput = document.createElement('input');
+                                pageInput.type = 'hidden';
+                                pageInput.name = 'page';
+                                form.appendChild(pageInput);
+                            }
+                            pageInput.value = page;
+                        } else if (pageInput) {
+                            // Si se cambia bruscamente de categoría desde un menú, volvemos a la página 1
+                            pageInput.value = '1';
+                        }
+
+                        // Seteamos o eliminamos inputs ocultos de categorías en el formulario principal
                         const superCat = urlObj.searchParams.get('supercategoria');
                         const subCat = urlObj.searchParams.get('subcategoria');
                         const cat = urlObj.searchParams.get('categoria');
 
-                        actualizarInputHidden('supercategoria', superCat);
-                        actualizarInputHidden('subcategoria', subCat);
-                        actualizarInputHidden('categoria', cat);
+                        if (urlObj.searchParams.has('supercategoria') || urlObj.searchParams.has(
+                            'subcategoria') || urlObj.searchParams.has('categoria') || link.search === "") {
+                            actualizarInputHidden('supercategoria', superCat);
+                            actualizarInputHidden('subcategoria', subCat);
+                            actualizarInputHidden('categoria', cat);
+                        }
 
-                        // Si el enlace limpia todo, reseteamos el formulario físico
-                        if (!superCat && !subCat && !cat && urlObj.search === "") {
+                        // Si el enlace limpia todo el catálogo, reseteamos el formulario físico por completo
+                        if (!superCat && !subCat && !cat && !page && urlObj.search === "") {
                             form.reset();
                             if (searchInput) searchInput.value = '';
+                            if (pageInput) pageInput.remove();
                         }
 
                         filtrarTienda();

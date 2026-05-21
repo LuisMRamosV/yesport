@@ -27,7 +27,7 @@ class Categoria extends Model
     //relacion con subcategoria
     public function subCategoria()
     {
-        return $this->belongsTo(SubCategoria::class);
+        return $this->belongsTo(SubCategoria::class,'sub_categoria_id');
     }
 
 

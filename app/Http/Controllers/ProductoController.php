@@ -38,7 +38,7 @@ class ProductoController extends Controller
      */
     public function create()
     {
-        $categorias = Categoria::all();
+        $categorias = Categoria::with('subCategoria.supercategoria')->get();
         return view('admin.productos.create', compact('categorias'));
     }
 
@@ -51,9 +51,9 @@ class ProductoController extends Controller
 
         $request->validate([
             'nombre' => 'required|string|max:255',
-            'codigo' => 'required|string|max:10|unique:productos,codigo',
-            'descripcion_corta' => 'required|string|max:100',
-            'descripcion_larga' => 'required|string|max:100',
+            'codigo' => 'required|string|max:30|unique:productos,codigo',
+            'descripcion_corta' => 'required|string|max:150',
+            'descripcion_larga' => 'required|string|max:255',
             'precio_compra' => 'required|numeric|min:0',
             'stock' => 'required|numeric|min:0',
             'categoria_id' => 'required|exists:categorias,id',

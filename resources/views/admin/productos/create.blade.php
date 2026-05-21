@@ -51,7 +51,11 @@
                                             @foreach ($categorias as $categoria)
                                                 <option value="{{ $categoria->id }}"
                                                     {{ old('categoria_id') == $categoria->id ? 'selected' : '' }}>
+
+                                                    {{ $categoria->subCategoria?->supercategoria?->nombre }} →
+                                                    
                                                     {{ $categoria->nombre }}
+
                                                 </option>
                                             @endforeach
                                         </select>

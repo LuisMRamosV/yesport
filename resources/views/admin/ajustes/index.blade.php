@@ -12,7 +12,7 @@
                     <h4>Configuraciones del sistema</h4>
                 </div>
                 <div class="card-body">
-                    <form action="{{ url('/admin/ajustes/create') }}" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('admin.ajustes.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="row">
                             <div class="col-md-8">

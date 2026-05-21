@@ -14,9 +14,11 @@
 
 
 
-    <link rel="stylesheet" href="{{ asset('/assets/compiled/css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('/assets/compiled/css/app-dark.css') }}">
-    <link rel="stylesheet" href="{{ asset('/assets/compiled/css/iconly.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/compiled/css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/compiled/css/app-dark.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/compiled/css/iconly.css') }}">
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body>
@@ -24,7 +26,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     {{-- Init Theme JS --}}
-    <script src="{{ asset('/assets/static/js/initTheme.js') }}"></script>
+    <script src="{{ asset('assets/static/js/initTheme.js') }}"></script>
     {{-- Sidebar JS --}}
     <div id="app">
         <div id="sidebar">
@@ -194,17 +196,13 @@
             </footer> --}}
         </div>
     </div>
+    
     <script src="{{ url('/assets/static/js/components/dark.js') }}"></script>
     <script src="{{ url('/assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js') }}"></script>
-
-
     <script src="{{ url('/assets/compiled/js/app.js') }}"></script>
-
-
     <!-- Need: Apexcharts -->
     <script src="{{ url('/assets/extensions/apexcharts/apexcharts.min.js') }}"></script>
     <script src="{{ url('/assets/static/js/pages/dashboard.js') }}"></script>
-
     {{-- Sweet Alert --}}
     @if (($mensaje = Session::get('mensaje')) && ($icono = Session::get('icono')))
         <script>
@@ -215,7 +213,7 @@
             });
         </script>
     @endif
-    
+
     @yield('scripts')
 
 </body>

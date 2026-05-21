@@ -13,7 +13,7 @@
                     <h4>Llene los campos del formulario</h4>
                 </div>
                 <div class="card-body">
-                    <form action="{{ url('/admin/usuario/'.$usuario->id) }}" method="POST">
+                    <form action="{{ route('admin.usuarios.update', $usuario->id) }}" method="POST">
                         @csrf
                         @method('PUT')
                         <div class="row">
@@ -65,7 +65,7 @@
                                         <span class="input-group-text">
                                             <i class="bi bi-envelope-at"></i>
                                         </span>
-                                        <input type="text" name="email" id="email" class="form-control" value="{{old('name', $usuario->email)}}"
+                                        <input type="text" name="email" id="email" class="form-control" value="{{old('email', $usuario->email)}}"
                                             placeholder="ejemplo@info.com">
                                     </div>
                                     @error('email')
@@ -110,7 +110,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <a href="{{ url('admin/usuarios') }}" class="btn btn-secondary"><i
+                                    <a href="{{ route('admin.usuarios.index') }}" class="btn btn-secondary"><i
                                             class="bi bi-x-lg"></i>
                                         Cancelar</a>
                                     <button type="submit" class="btn btn-success"><i class="bi bi-floppy"></i> Actualizar</button>

@@ -134,8 +134,8 @@
                                             <button class="quantity-btn decrease" type="button">
                                                 <i class="bi bi-dash"></i>
                                             </button>
-                                            <input type="number" name="cantidad" class="quantity-input" value="1" min="1"
-                                                max="{{ $producto->stock }}">
+                                            <input type="number" name="cantidad" class="quantity-input" value="1"
+                                                min="1" max="{{ $producto->stock }}">
                                             <button class="quantity-btn increase" type="button">
                                                 <i class="bi bi-plus"></i>
                                             </button>
@@ -146,11 +146,12 @@
                                 <div class="action-buttons">
 
                                     <input type="hidden" name="producto_id" value="{{ $producto->id }}">
-                                    
+
                                     <button type="submit" class="btn primary-action">
                                         <i class="bi bi-bag-plus"></i>
                                         Agregar al carrito
                                     </button>
+                                </div>
                         </form>
 
 

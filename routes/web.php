@@ -1,129 +1,114 @@
 <?php
 
-use App\Http\Controllers\AdminController;
-use App\Http\Controllers\ProductoController;
-use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-
-Route::get('/', function () {
-    return view('welcome');
-});
+use App\Http\Controllers\{
+    AdminController,
+    AjusteController,
+    RoleController,
+    UsuarioController,
+    SuperCategoriaController,
+    SubCategoriaController,
+    CategoriaController,
+    ProductoController,
+    WebController,
+    DashboardController,
+    ProductoFavoritoController,
+    CarritoController,
+    ConfiguracionController,
+    TiendaController
+};
+// --- RUTA RAIZ ---
+Route::get('/', [WebController::class, 'index'])->name('web.index');
 
 Auth::routes();
+// --- ZONA ADMINISTRATIVA ---
+Route::middleware(['auth', 'role:SUPER ADMINISTRADOR|ADMINISTRADOR'])->prefix('admin')->name('admin.')->group(function () {
 
-Route::middleware(['auth', 'role:SUPER ADMINISTRADOR|ADMINISTRADOR'])->group(function () {
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+    Route::get('/home', [AdminController::class, 'index'])->name('home');
 
+    // Ajustes
+    Route::controller(AjusteController::class)->group(function () {
+        Route::get('/ajustes', 'index')->name('ajustes.index');
+        Route::post('/ajustes/create', 'store')->name('ajustes.store');
+    });
 
-    Route::get('/home', [App\Http\Controllers\AdminController::class, 'index'])->name('home');
+    // Recursos automáticos (Generan index, create, store, show, edit, update, destroy)
+    Route::resource('roles', RoleController::class);
 
-    Route::get('/admin', [App\Http\Controllers\AdminController::class, 'index'])->name('admin.index');
+    Route::post('usuarios/{id}/restaurar', [UsuarioController::class, 'restore'])->name('usuarios.restore');
+    Route::resource('usuarios', UsuarioController::class);
 
-    //Ruta de los ajustes del sistema
-    Route::get('/admin/ajustes', [App\Http\Controllers\AjusteController::class, 'index'])->name('admin.ajustes.index');
-    Route::post('/admin/ajustes/create', [App\Http\Controllers\AjusteController::class, 'store'])->name('admin.ajustes.store');
+    Route::resource('supercategorias', SuperCategoriaController::class);
+    Route::resource('subcategorias', SubCategoriaController::class);
+    Route::resource('categorias', CategoriaController::class);
 
+    // Productos y sus funciones especiales
+    Route::controller(ProductoController::class)->group(function () {
+        Route::delete('/productos/eliminar-masivo', 'eliminarMasivo')->name('productos.eliminarMasivo');
+        Route::get('/producto/{id}/imagenes', 'imagenes')->name('productos.imagenes');
+        Route::post('/producto/{id}/upload_imagen', 'upload_imagen')->name('productos.upload_imagen');
+        Route::delete('/producto/imagen/{id}/destroy_imagen', 'destroy_imagen')->name('productos.destroy_imagen');
+        Route::delete('/producto/imagenes/eliminar', 'eliminarImagenesMasivo')->name('productos.imagenes.eliminarMasivo');
+    });
+    Route::resource('productos', ProductoController::class);
+});
 
-    //Rutas para roles
-    Route::get('/admin/roles', [App\Http\Controllers\RoleController::class, 'index'])->name('admin.roles.index');
-    Route::get('/admin/roles/create', [App\Http\Controllers\RoleController::class, 'create'])->name('admin.roles.create');
-    Route::post('/admin/roles/create', [App\Http\Controllers\RoleController::class, 'store'])->name('admin.roles.store');
-    Route::get('/admin/rol/{id}', [App\Http\Controllers\RoleController::class, 'show'])->name('admin.roles.show');
-    Route::get('/admin/rol/{id}/edit', [App\Http\Controllers\RoleController::class, 'edit'])->name('admin.roles.edit');
-    Route::put('/admin/rol/{id}', [App\Http\Controllers\RoleController::class, 'update'])->name('admin.roles.update');
-    Route::delete('/admin/rol/{id}', [App\Http\Controllers\RoleController::class, 'destroy'])->name('admin.roles.destroy');
+// --- ZONA WEB PÚBLICA / CLIENTE ---
+Route::controller(WebController::class)->group(function () {
+    Route::get('/buscar', 'buscar_producto')->name('web.buscar_producto');
+});
 
-    //Rutas para usuarios
-    Route::get('/admin/usuarios', [App\Http\Controllers\UsuarioController::class, 'index'])->name('admin.usuarios.index');
-    Route::get('/admin/usuarios/create', [App\Http\Controllers\UsuarioController::class, 'create'])->name('admin.usuarios.create');
-    Route::post('/admin/usuarios/create', [App\Http\Controllers\UsuarioController::class, 'store'])->name('admin.usuarios.store');
-    Route::get('/admin/usuario/{id}', [App\Http\Controllers\UsuarioController::class, 'show'])->name('admin.usuarios.show');
-    Route::get('/admin/usuario/{id}/edit', [App\Http\Controllers\UsuarioController::class, 'edit'])->name('admin.usuarios.edit');
-    Route::put('/admin/usuario/{id}', [App\Http\Controllers\UsuarioController::class, 'update'])->name('admin.usuarios.update');
-    Route::delete('/admin/usuario/{id}', [App\Http\Controllers\UsuarioController::class, 'destroy'])->name('admin.usuarios.destroy');
-    Route::post('/admin/usuario/{id}/restaurar', [App\Http\Controllers\UsuarioController::class, 'restore'])->name('admin.usuarios.restore');
+// {{=======Tienda========}}
+Route::get('/tienda', [TiendaController::class, 'index'])->name('tienda.index');
+Route::get('/tienda/producto/{id}', [TiendaController::class, 'show'])->name('tienda.show');
 
-    //Rutas para categorias header
-    Route::get('/admin/supercategorias', [App\Http\Controllers\SuperCategoriaController::class, 'index'])->name('admin.supercategorias.index');
-    Route::get('/admin/supercategorias/create', [App\Http\Controllers\SuperCategoriaController::class, 'create'])->name('admin.supercategorias.create');
-    Route::post('/admin/supercategorias/create', [App\Http\Controllers\SuperCategoriaController::class, 'store'])->name('admin.supercategorias.store');
-    Route::get('/admin/supercategoria/{id}', [App\Http\Controllers\SuperCategoriaController::class, 'show'])->name('admin.supercategorias.show');
-    Route::get('/admin/supercategoria/{id}/edit', [App\Http\Controllers\SuperCategoriaController::class, 'edit'])->name('admin.supercategorias.edit');
-    Route::put('/admin/supercategorias/{id}', [App\Http\Controllers\SuperCategoriaController::class, 'update'])->name('admin.supercategorias.update');
-    Route::delete('/admin/supercategoria/{id}', [App\Http\Controllers\SuperCategoriaController::class, 'destroy'])->name('admin.supercategorias.destroy');
+Route::controller(DashboardController::class)->group(function () {
+    Route::get('/dashboard', 'index')->name('web.dashboard');
+    Route::get('/web/login', 'login')->name('web.login');
+    Route::post('/web/login', 'autenticacion')->name('web.autenticacion');
+    Route::get('/web/registro', 'registro')->name('web.registro');
+    Route::post('/web/registro', 'crear_cuenta')->name('web.crear_cuenta');
+});
 
-    //Rutas para Subcategorias
-    Route::get('/admin/subcategorias/create', [App\Http\Controllers\SubCategoriaController::class, 'create'])->name('admin.subcategorias.create');
-    Route::post('/admin/subcategorias/create', [App\Http\Controllers\SubCategoriaController::class, 'store'])->name('admin.subcategorias.store');
-    Route::get('/admin/subcategoria/{id}', [App\Http\Controllers\SubCategoriaController::class, 'show'])->name('admin.subcategorias.show');
-    Route::get('/admin/subcategoria/{id}/edit', [App\Http\Controllers\SubCategoriaController::class, 'edit'])->name('admin.subcategorias.edit');
-    Route::put('/admin/subcategoria/{id}', [App\Http\Controllers\SubCategoriaController::class, 'update'])->name('admin.subcategorias.update');
-    Route::delete('/admin/subcategoria/{id}', [App\Http\Controllers\SubCategoriaController::class, 'destroy'])->name('admin.subcategorias.destroy');
+Route::get('/producto/{id}', [ProductoController::class, 'detalle_producto'])->name('web.detalle_producto');
 
+// Favoritos
+Route::resource('favoritos', ProductoFavoritoController::class)->names('web.favoritos')->only(['index', 'store', 'destroy']);
 
-
-
-    //Rutas para categorias
-    Route::get('/admin/categorias', [App\Http\Controllers\CategoriaController::class, 'index'])->name('admin.categorias.index');
-    Route::get('/admin/categorias/create', [App\Http\Controllers\CategoriaController::class, 'create'])->name('admin.categorias.create');
-    Route::post('/admin/categorias/create', [App\Http\Controllers\CategoriaController::class, 'store'])->name('admin.categorias.store');
-    Route::get('/admin/categoria/{id}', [App\Http\Controllers\CategoriaController::class, 'show'])->name('admin.categorias.show');
-    Route::get('/admin/categoria/{id}/edit', [App\Http\Controllers\CategoriaController::class, 'edit'])->name('admin.categorias.edit');
-    Route::put('/admin/categoria/{id}', [App\Http\Controllers\CategoriaController::class, 'update'])->name('admin.categorias.update');
-    Route::delete('/admin/categoria/{id}', [App\Http\Controllers\CategoriaController::class, 'destroy'])->name('admin.categorias.destroy');
-
-
-    //Rutas para productos
-    Route::get('/admin/productos', [App\Http\Controllers\ProductoController::class, 'index'])->name('admin.productos.index');
-    Route::get('/admin/productos/create', [App\Http\Controllers\ProductoController::class, 'create'])->name('admin.productos.create');
-    Route::post('/admin/productos/create', [App\Http\Controllers\ProductoController::class, 'store'])->name('admin.productos.store');
-
-    Route::delete('/admin/productos/eliminar-masivo', [App\Http\Controllers\ProductoController::class, 'eliminarMasivo'])->name('admin.productos.eliminarMasivo');
-
-    Route::get('/admin/producto/{id}', [App\Http\Controllers\ProductoController::class, 'show'])->name('admin.productos.show');
-    Route::get('/admin/producto/{id}/imagenes', [App\Http\Controllers\ProductoController::class, 'imagenes'])->name('admin.productos.imagenes');
-    Route::post('/admin/producto/{id}/upload_imagen', [App\Http\Controllers\ProductoController::class, 'upload_imagen'])->name('admin.productos.upload_imagen');
-    Route::delete('/admin/producto/imagen/{id}/destroy_imagen', [App\Http\Controllers\ProductoController::class, 'destroy_imagen'])->name('admin.productos.destroy_imagen');
-    Route::get('/admin/producto/{id}/edit', [App\Http\Controllers\ProductoController::class, 'edit'])->name('admin.productos.edit');
-    Route::put('/admin/producto/{id}', [App\Http\Controllers\ProductoController::class, 'update'])->name('admin.productos.update');
-    Route::delete('/admin/producto/{id}', [App\Http\Controllers\ProductoController::class, 'destroy'])->name('admin.productos.destroy');
-    Route::delete('/admin/producto/imagenes/eliminar', [ProductoController::class, 'eliminarImagenesMasivo'])->name('admin.productos.imagenes.eliminarMasivo');
+// Carrito
+Route::controller(CarritoController::class)->prefix('carrito')->name('web.carrito.')->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::post('/agregar', 'store')->name('store');
+    Route::put('/actualizar', 'update')->name('update');
+    Route::delete('/{id}', 'destroy')->name('destroy');
+    Route::post('/limpiar', 'limpiar')->name('limpiar');
 });
 
 
-//////////////////////Rutas Web/////////////////////////////////////
-Route::get('/', [App\Http\Controllers\WebController::class, 'index'])->name('web.index');
-Route::get('/producto/{id}', [App\Http\Controllers\ProductoController::class, 'detalle_producto'])->name('web.detalle_producto');
-Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('web.dashboard');
-Route::get('/carrito', [App\Http\Controllers\DashboardController::class, 'carrito'])->name('web.carrito');
-Route::get('/web/login', [App\Http\Controllers\DashboardController::class, 'login'])->name('web.login');
-Route::post('/web/login', [App\Http\Controllers\DashboardController::class, 'autenticacion'])->name('web.autenticacion');
-Route::get('/web/registro', [App\Http\Controllers\DashboardController::class, 'registro'])->name('web.registro');
-Route::post('/web/registro', [App\Http\Controllers\DashboardController::class, 'crear_cuenta'])->name('web.crear_cuenta');
-Route::get('/buscar', [App\Http\Controllers\WebController::class, 'buscar_producto'])->name('web.buscar_producto');
-Route::get('/favoritos', [App\Http\Controllers\ProductoFavoritoController::class, 'index'])->name('web.favoritos.index');
-Route::post('/favoritos', [App\Http\Controllers\ProductoFavoritoController::class, 'store'])->name('web.favoritos.store');
-Route::delete('/favorito/{id}', [App\Http\Controllers\ProductoFavoritoController::class, 'destroy'])->name('web.favoritos.destroy');
+Route::middleware(['auth'])->group(function () {
 
+    // Configuración integral (Perfil, Favoritos, Seguridad)
+    Route::controller(ConfiguracionController::class)->group(function () {
+        Route::get('/cuenta/configuracion', 'index')->name('web.configuracion');
+        Route::put('/usuario/perfil/update', 'update_perfil')->name('web.update');
 
-//////////////////////Carrito/////////////////////////////////////
-Route::get('/carrito', [App\Http\Controllers\CarritoController::class, 'index'])->name('web.carrito.index');
-Route::post('/carrito/agregar', [App\Http\Controllers\CarritoController::class, 'store'])->name('web.carrito.store');
-Route::put('/carrito/actualizar', [App\Http\Controllers\CarritoController::class, 'update'])->name('web.carrito.update');
-Route::delete('/carrito/{id}', [App\Http\Controllers\CarritoController::class, 'destroy'])->name('web.carrito.destroy');
-Route::post('/carrito/limpiar', [App\Http\Controllers\CarritoController::class, 'limpiar'])->name('web.carrito.limpiar');
+        // Esta es la que resuelve el error BadMethodCallException
+        Route::put('/usuario/seguridad/update', 'update_password')->name('web.password.update');
 
+        Route::delete('/cuenta/eliminar', 'destroy_cliente')->name('web.account.delete');
+    });
 
+    // Favoritos (Solo store y destroy, ya que el index lo maneja ConfiguracionController)
+    Route::resource('favoritos', ProductoFavoritoController::class)
+        ->names('web.favoritos')
+        ->only(['store', 'destroy']);
+});
 
-
-
-
-
-//Vista error 404
+// --- FALLBACK ---
 Route::fallback(function () {
-    if (request()->is('admin*')) {
-        return response()->view('errors.404-admin', [], 404);
-    }
-
-    return response()->view('errors.404', [], 404);
+    return request()->is('admin*')
+        ? response()->view('errors.404-admin', [], 404)
+        : response()->view('errors.404', [], 404);
 });

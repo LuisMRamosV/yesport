@@ -10,7 +10,8 @@
                     <h4>Llene los campos del formulario</h4>
                 </div>
                 <div class="card-body">
-                    <form action="{{ url('admin/subcategorias/create') }}" method="POST">
+                    {{-- CAMBIO CRÍTICO: Usamos route() para que Laravel genere la URL de POST correcta --}}
+                    <form action="{{ route('admin.subcategorias.store') }}" method="POST">
                         @csrf
                         <div class="row">
 
@@ -43,7 +44,7 @@
                                 <div class="form-group">
                                     <label for="nombre">Nombre(*)</label>
                                     <div class="input-group">
-                                        <span class="input-group-text"><i class="bi bi-card-text"></i></i></span>
+                                        <span class="input-group-text"><i class="bi bi-card-text"></i></span>
                                         <input type="text" name="nombre" id="nombre" class="form-control"
                                             value="{{ old('nombre') }}" placeholder="Nombre de la Categoría" maxlength="25"
                                             required>

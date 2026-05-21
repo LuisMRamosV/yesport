@@ -23,7 +23,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ url('admin/productos/create') }}" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('admin.productos.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
                         <div class="row">
@@ -141,48 +141,36 @@
 
                         {{-- PREVIEW IMÁGENES --}}
                         <div class="row" id="previewContainer"></div>
-
                         <script>
                             function previewImagenes(event) {
-
                                 const container = document.getElementById('previewContainer');
                                 container.innerHTML = '';
-
                                 const files = event.target.files;
-
                                 for (let i = 0; i < files.length; i++) {
-
                                     const col = document.createElement('div');
                                     col.className = "col-md-3";
-
                                     const img = document.createElement('img');
                                     img.src = URL.createObjectURL(files[i]);
                                     img.style.width = "100%";
                                     img.style.marginTop = "10px";
                                     img.style.borderRadius = "10px";
-
                                     col.appendChild(img);
                                     container.appendChild(col);
                                 }
                             }
                         </script>
-
                         <br>
-
                         <div class="row">
                             <div class="col-md-12">
-                                <a href="{{ url('admin/productos') }}" class="btn btn-secondary">
+                                <a href="{{ route('admin.productos.index') }}" class="btn btn-secondary">
                                     <i class="bi bi-x-lg"></i> Cancelar
                                 </a>
-
                                 <button type="submit" class="btn btn-success">
                                     <i class="bi bi-floppy"></i> Agregar producto
                                 </button>
                             </div>
                         </div>
-
                     </form>
-
                 </div>
             </div>
         </div>

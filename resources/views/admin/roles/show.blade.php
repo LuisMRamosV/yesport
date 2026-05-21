@@ -4,46 +4,46 @@
     {{-- Titulo --}}
     <h1> Datos del Rol: {{ $rol->name }}</h1>
     <hr>
-    {{-- Formulario --}}
+
     <div class="row">
         <div class="col-md-6">
             <div class="card">
-                <div class="card-header">                    
-                    <h4>Llene los campos del formulario</h4>
+                <div class="card-header">
+                    <h4>Información registrada</h4>
                 </div>
                 <div class="card-body">
-                    <form action="{{url('admin/roles/create')}}" method="POST">
-                        @csrf
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label for="name">Nombre del rol</label>
-                                    <div class="input-group">
-                                        <p><i class="bi bi-person-badge-fill"></i> {{$rol->name}} </p>
-                                        
-                                    </div>                                    
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label for="name">Fecha y hora de registro</label>
-                                    <div class="input-group">
-                                        <p><i class="bi bi-calendar2-check"></i> {{$rol->created_at}} </p>
-                                        
-                                    </div>                                    
+                    {{-- Se elimina el form porque es una vista de solo lectura (Show) --}}
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group mb-3">
+                                <label for="name"><strong>Nombre del rol</strong></label>
+                                <div>
+                                    <i class="bi bi-person-badge-fill"></i> {{ $rol->name }}
                                 </div>
                             </div>
                         </div>
-                        <br>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <a href="{{url('admin/roles')}}" class="btn btn-secondary"><i class="bi bi-x-lg"></i> Cancelar</a>
-                                    <button type="submit" class="btn btn-success"><i class="bi bi-floppy"></i> Crear rol</button>
+                        <div class="col-md-12">
+                            <div class="form-group mb-3">
+                                <label for="name"><strong>Fecha y hora de registro</strong></label>
+                                <div>
+                                    <i class="bi bi-calendar2-check"></i> {{ $rol->created_at->format('d/m/Y H:i:s') }}
                                 </div>
                             </div>
                         </div>
-                    </form>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">                                
+                                <a href="{{ route('admin.roles.index') }}" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left"></i> Volver
+                                </a>                                
+                                <a href="{{ route('admin.roles.edit', $rol->id) }}" class="btn btn-primary">
+                                    <i class="bi bi-pencil"></i> Editar este rol
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

@@ -14,7 +14,7 @@
                 <div class="card-header">
                     <div class="d-flex align-items-center justify-content-between">
                         <h4 class="mb-0">Categorías principales registradas </h4>
-                        <a href="{{ url('admin/supercategorias/create') }}"><button type="button" class="btn btn-success">
+                        <a href="{{ route('admin.supercategorias.create') }}"><button type="button" class="btn btn-success">
                                 <i class="bi bi-plus-lg"></i> crear nueva
                             </button>
                         </a>
@@ -24,14 +24,14 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-6">
-                            <form action="{{ url('admin/supercategorias') }}" method="GET" class="mt-3">
+                            <form action="{{ route('admin.supercategorias.index') }}" method="GET" class="mt-3">
                                 <div class="input-group">
                                     <input type="text" name="buscar_super" class="form-control" placeholder="Buscar..."
-                                        value="{{ $_REQUEST['buscar_super'] ?? '' }}">
+                                        value="{{ request('buscar_super') ?? '' }}">
                                     <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i>
                                         Buscar</button>
-                                    @if (isset($_REQUEST['buscar_super']))
-                                        <a href="{{ url('admin/supercategorias') }}" class="btn btn-success"><i
+                                    @if (request('buscar_super'))
+                                        <a href="{{ route('admin.supercategorias.index') }}" class="btn btn-success"><i
                                                 class="bi bi-trash"></i> Limpiar</a>
                                     @endif
                                 </div>
@@ -56,9 +56,9 @@
 
                                         <td style="text-align: center">
                                             <div class="btn-group btn-group-sm" role="group">
-                                                <a href="{{ url('/admin/supercategoria/' . $supercategoria->id) }}"
+                                                <a href="{{ route('admin.supercategorias.show', $supercategoria->id) }}"
                                                     class="btn btn-info btn-sm"><i class="bi bi-eye"></i> Ver</a>
-                                                <a href="{{ url('/admin/supercategoria/' . $supercategoria->id . '/edit') }}"
+                                                <a href="{{ route('admin.supercategorias.edit', $supercategoria->id) }}"
                                                     class="btn btn-primary btn-sm"><i class="bi bi-pencil-fill"></i>
                                                     Editar</a>
                                                 <button type="button" class="btn btn-danger btn-sm btn-eliminar"
@@ -68,7 +68,8 @@
                                                 </button>
                                             </div>
 
-                                            <form action="{{ url('/admin/supercategoria/' . $supercategoria->id) }}"
+                                            <form
+                                                action="{{ route('admin.supercategorias.destroy', $supercategoria->id) }}"
                                                 method="POST" class="d-inline eliminar-form">
                                                 @csrf
                                                 @method('DELETE')
@@ -89,7 +90,7 @@
                                 categorías
                             </div>
                             <div>
-                                {{ $supercategorias->links('pagination::bootstrap-4') }}
+                                {{ $supercategorias->appends(['buscar_sub' => request('buscar_sub')])->links('pagination::bootstrap-4') }}
                             </div>
                         </div>
                     @endif
@@ -106,7 +107,7 @@
                 <div class="card-header">
                     <div class="d-flex align-items-center justify-content-between">
                         <h4 class="mb-0">Subcategorías registradas </h4>
-                        <a href="{{ url('admin/subcategorias/create') }}"><button type="button" class="btn btn-success">
+                        <a href="{{ route('admin.subcategorias.create') }}"><button type="button" class="btn btn-success">
                                 <i class="bi bi-plus-lg"></i> crear nueva
                             </button>
                         </a>
@@ -116,14 +117,15 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-6">
-                            <form action="{{ url('admin/supercategorias') }}" method="GET" class="mt-3">
+                            {{-- Corregido para que el form de búsqueda de sub apunte al index --}}
+                            <form action="{{ route('admin.supercategorias.index') }}" method="GET" class="mt-3">
                                 <div class="input-group">
                                     <input type="text" name="buscar_sub" class="form-control" placeholder="Buscar..."
-                                        value="{{ $_REQUEST['buscar_sub'] ?? '' }}">
+                                        value="{{ request('buscar_sub') ?? '' }}">
                                     <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i>
                                         Buscar</button>
-                                    @if (isset($_REQUEST['buscar_sub']))
-                                        <a href="{{ url('admin/supercategorias') }}" class="btn btn-success"><i
+                                    @if (request('buscar_sub'))
+                                        <a href="{{ route('admin.supercategorias.index') }}" class="btn btn-success"><i
                                                 class="bi bi-trash"></i> Limpiar</a>
                                     @endif
                                 </div>
@@ -149,9 +151,9 @@
                                         {{-- Botones de acciones --}}
                                         <td style="text-align: center">
                                             <div class="btn-group btn-group-sm" role="group">
-                                                <a href="{{ url('/admin/subcategoria/' . $subcategoria->id) }}"
+                                                <a href="{{ route('admin.subcategorias.show', $subcategoria->id) }}"
                                                     class="btn btn-info btn-sm"><i class="bi bi-eye"></i> Ver</a>
-                                                <a href="{{ url('/admin/subcategoria/' . $subcategoria->id . '/edit') }}"
+                                                <a href="{{ route('admin.subcategorias.edit', $subcategoria->id) }}"
                                                     class="btn btn-primary btn-sm"><i class="bi bi-pencil-fill"></i>
                                                     Editar</a>
                                                 <button type="button" class="btn btn-danger btn-sm btn-eliminar"
@@ -161,7 +163,7 @@
                                                 </button>
                                             </div>
 
-                                            <form action="{{ url('/admin/subcategoria/' . $subcategoria->id) }}"
+                                            <form action="{{ route('admin.subcategorias.destroy', $subcategoria->id) }}"
                                                 method="POST" class="d-inline eliminar-form">
                                                 @csrf
                                                 @method('DELETE')
@@ -182,7 +184,7 @@
                                 categorías
                             </div>
                             <div>
-                                {{ $subcategorias->links('pagination::bootstrap-4') }}
+                                {{ $subcategorias->appends(['buscar_super' => request('buscar_super')])->links('pagination::bootstrap-4') }}
                             </div>
                         </div>
                     @endif
@@ -196,7 +198,6 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const botones = document.querySelectorAll('.btn-eliminar');
-
             botones.forEach(button => {
                 button.addEventListener('click', function() {
                     const nombre = this.dataset.nombre;

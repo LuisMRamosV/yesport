@@ -9,11 +9,10 @@
         <div class="col-md-6">
             <div class="card">
                 <div class="card-header">
-                    
                     <h4>Llene los campos del formulario</h4>
                 </div>
-                <div class="card-body">
-                    <form action="{{url('admin/roles/create')}}" method="POST">
+                <div class="card-body">                    
+                    <form action="{{ route('admin.roles.store') }}" method="POST">
                         @csrf
                         <div class="row">
                             <div class="col-md-12">
@@ -23,7 +22,8 @@
                                         <span class="input-group-text">
                                             <i class="bi bi-person-badge-fill"></i>
                                         </span>
-                                        <input type="text" name="name" id="name" class="form-control" placeholder="Nombre del rol">
+                                        <input type="text" name="name" id="name" class="form-control"
+                                            value="{{ old('name') }}" placeholder="Nombre del rol" required>
                                     </div>
                                     @error('name')
                                         <small class="text-danger">{{ $message }}</small>
@@ -35,8 +35,13 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <a href="{{url('admin/roles')}}" class="btn btn-secondary"><i class="bi bi-x-lg"></i> Cancelar</a>
-                                    <button type="submit" class="btn btn-success"><i class="bi bi-floppy"></i> Crear rol</button>
+                                    {{-- Enlace corregido al listado general --}}
+                                    <a href="{{ route('admin.roles.index') }}" class="btn btn-secondary">
+                                        <i class="bi bi-x-lg"></i> Cancelar
+                                    </a>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="bi bi-floppy"></i> Crear rol
+                                    </button>
                                 </div>
                             </div>
                         </div>

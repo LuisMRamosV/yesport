@@ -6,3 +6,10 @@
 
 // Bootstrap
 @import 'bootstrap/scss/bootstrap';
+
+@import '../css/app.css';
+
+
+a {
+    text-decoration: none !important;
+}

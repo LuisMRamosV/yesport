@@ -12,7 +12,8 @@
                 </div>
 
                 <div class="card-body">
-                    <form action="{{ url('admin/subcategoria/' . $subcategoria->id) }}" method="POST">
+                    {{-- Ruta corregida para el update --}}
+                    <form action="{{ route('admin.subcategorias.update', $subcategoria->id) }}" method="POST">
                         @csrf
                         @method('PUT')
                         <div class="row">
@@ -43,7 +44,7 @@
                                 <div class="form-group">
                                     <label for="nombre">Nombre(*)</label>
                                     <div class="input-group">
-                                        <span class="input-group-text"><i class="bi bi-card-text"></i></i></span>
+                                        <span class="input-group-text"><i class="bi bi-card-text"></i></span>
                                         <input type="text" name="nombre" id="nombre" class="form-control"
                                             value="{{ old('nombre', $subcategoria->nombre) }}"
                                             placeholder="Nombre de la Categoría" required>
@@ -57,7 +58,8 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <a href="{{ url('admin/supercategorias') }}" class="btn btn-secondary"><i
+                                    {{-- Botón cancelar corregido al listado principal --}}
+                                    <a href="{{ route('admin.supercategorias.index') }}" class="btn btn-secondary"><i
                                             class="bi bi-x-lg"></i>
                                         Cancelar</a>
                                     <button type="submit" class="btn btn-success"><i class="bi bi-floppy"></i>

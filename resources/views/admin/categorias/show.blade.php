@@ -56,12 +56,17 @@
 
                                 </div>
                             </div>
+                            <hr>
                             <br>
                             <div class="row">
                                 <div class="col-md-12">
                                     <a href="{{ url('admin/categorias') }}" class="btn btn-secondary"><i
                                             class="bi bi-x-lg"></i>
                                         Volver</a>
+                                    <a href="{{ route('admin.categorias.edit', $categoria->id) }}"
+                                        class="btn btn-primary">
+                                        <i class="bi bi-pencil"></i> Editar este registro
+                                    </a>
                                 </div>
                             </div>
                     </form>

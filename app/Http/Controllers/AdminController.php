@@ -15,18 +15,18 @@ use Spatie\Permission\Models\Role;
 class AdminController extends Controller
 {
     public function index()
-    {
-        $total_roles = Role::count();
-        $total_usuarios = User::whereDoesntHave('roles', function ($query) {
-            $query->where('name', '	SUPER ADMINISTRADOR');
-        })->count();
+{
+    $total_roles = Role::count();
+    $total_usuarios = User::whereDoesntHave('roles', function ($query) {
+        $query->where('name', 'SUPER ADMINISTRADOR');
+    })->count();
 
-        $ajuste = Ajuste::first();
-        $total_categorias = Categoria::count();
-        $total_productos = Producto::count();
+    
+    $total_categorias = Categoria::count();
+    $total_productos = Producto::count();
 
-        return view('admin.index', compact('total_roles', 'total_usuarios', 'total_categorias', 'total_productos', 'ajuste'));
-    }
-
+    
+    return view('admin.index', compact('total_roles', 'total_usuarios', 'total_categorias', 'total_productos'));
+}
     
 }

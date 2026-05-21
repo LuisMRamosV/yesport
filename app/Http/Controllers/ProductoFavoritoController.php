@@ -18,13 +18,13 @@ class ProductoFavoritoController extends Controller
             return redirect()->route('web.login')
                 ->with('mensaje', 'Inicia sesión para ver tus favoritos')
                 ->with('icono', 'warning');
-        }
-
-        $ajuste = Ajuste::first();
-        $productos_favoritos = ProductoFavorito::where('usuario_id', Auth::user()->id)
+        }        
+        $productos_favoritos = ProductoFavorito::where('usuario_id', Auth::id())
             ->with('producto.imagenes')
             ->get();
-        return view('web.favoritos', compact('productos_favoritos', 'ajuste'));
+
+        // Solo pasas lo que es específico de esta vista
+        return view('web.favoritos', compact('productos_favoritos'));
     }
 
     /**
@@ -99,7 +99,7 @@ class ProductoFavoritoController extends Controller
     {
         $productoFavorito = ProductoFavorito::find($id);
 
-        if(!$productoFavorito){
+        if (!$productoFavorito) {
             return redirect()->back()
                 ->with('mensaje', 'Producto no encontrado')
                 ->with('icono', 'error');

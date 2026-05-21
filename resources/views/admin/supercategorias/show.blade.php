@@ -4,7 +4,7 @@
     {{-- Titulo --}}
     <h1>Categoría: {{ $supercategoria->nombre }}</h1>
     <hr>
-    {{-- Formulario --}}
+    
     <div class="row">
         <div class="col-md-6">
             <div class="card">
@@ -12,31 +12,40 @@
                     <h4>Datos registrados</h4>
                 </div>
                 <div class="card-body">
-                    <form action="{{ url('admin/supercategorias/create') }}" method="POST">
-                        @csrf
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label for="nombre">Nombre</label>
-                                    <p><i class="bi bi-card-text"></i></i> {{ $supercategoria->nombre }}</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
+                    
+                    <div class="row">
+                        <div class="col-md-12">
                             <div class="form-group">
-                                <label for="name">Fecha y hora de registro</label>
-                                <div class="input-group">
-                                    <p><i class="bi bi-clock"></i> {{ $supercategoria->created_at }} </p>
-                                </div>
+                                <label for="nombre"><strong>Nombre</strong></label>
+                                <p><i class="bi bi-card-text"></i> {{ $supercategoria->nombre }}</p>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <a href="{{ url('admin/supercategorias') }}" class="btn btn-secondary"><i class="bi bi-x-lg"></i>
-                                    Volver</a>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="fecha"><strong>Fecha y hora de registro</strong></label>
+                                <p><i class="bi bi-clock"></i> {{ $supercategoria->created_at->format('d/m/Y H:i') }}</p>
                             </div>
                         </div>
-                    </form>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        <div class="col-md-12">
+                            
+                            <a href="{{ route('admin.supercategorias.index') }}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Volver
+                            </a>
+                            
+                            
+                            <a href="{{ route('admin.supercategorias.edit', $supercategoria->id) }}" class="btn btn-primary">
+                                <i class="bi bi-pencil"></i> Editar este registro
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

@@ -1,7 +1,3 @@
-@php
-    $ajuste = \App\Models\Ajuste::first() ?? '';
-@endphp
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -24,21 +20,15 @@
         rel="stylesheet">
 
     <!-- Vendor CSS Files -->
-    <link href="{{ asset('/assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('/assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
-    <link href="{{ asset('/assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('/assets/vendor/aos/aos.css') }}" rel="stylesheet">
-    <link href="{{ asset('/assets/vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('/assets/vendor/drift-zoom/drift-basic.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendor/aos/aos.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendor/drift-zoom/drift-basic.css') }}" rel="stylesheet">
 
     <!-- Main CSS File -->
-    <link href="{{ asset('assets/css/main.css') }}" rel="stylesheet">
-
-
-
-
-    {{-- Mis CSS --}}
-
+    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 
 
     {{-- sweet alert --}}
@@ -111,11 +101,13 @@
                                         <i class="bi bi-bag-check me-2"></i>
                                         <span>Mis pedidos</span>
                                     </a>
-                                    <a class="dropdown-item d-flex align-items-center" href="{{ url('/favoritos') }}">
+                                    <a class="dropdown-item d-flex align-items-center"
+                                        href="{{ url('/favoritos#wishlist') }}">
                                         <i class="bi bi-heart me-2"></i>
                                         <span>Favoritos</span>
                                     </a>
-                                    <a class="dropdown-item d-flex align-items-center" href="account.html">
+                                    <a class="dropdown-item d-flex align-items-center"
+                                        href="{{ url('/favoritos#settings') }}">
                                         <i class="bi bi-gear me-2"></i>
                                         <span>Ajustes</span>
                                     </a>
@@ -179,7 +171,7 @@
                     <ul>
                         <li><a href="{{ url('/') }}" class="active">Inicio</a></li>
                         <li><a href="about.html">About</a></li>
-                        <li><a href="category.html">Category</a></li>
+                        <li><a href="{{ route('tienda.index') }}">Tienda</a></li>
                         <li><a href="product-details.html">Product Details</a></li>
                         <li><a href="cart.html">Cart</a></li>
                         <li><a href="checkout.html">Checkout</a></li>
@@ -577,7 +569,7 @@
                                 <!-- Tabs Navigation - Supercategorías -->
                                 <div class="megamenu-tabs">
                                     <ul class="nav nav-tabs" role="tablist">
-                                        @foreach ($supercategorias as $index => $supercategoria)
+                                        @foreach ($categorias_menu as $index => $supercategoria)
                                             <li class="nav-item" role="presentation">
                                                 <button class="nav-link {{ $index === 0 ? 'active' : '' }}"
                                                     id="{{ Str::slug($supercategoria->nombre) }}-tab"
@@ -595,7 +587,7 @@
 
                                 <!-- Tabs Content -->
                                 <div class="megamenu-content tab-content">
-                                    @foreach ($supercategorias as $index => $supercategoria)
+                                    @foreach ($categorias_menu as $index => $supercategoria)
                                         <div class="tab-pane fade {{ $index === 0 ? 'show active' : '' }}"
                                             id="{{ Str::slug($supercategoria->nombre) }}-content" role="tabpanel"
                                             aria-labelledby="{{ Str::slug($supercategoria->nombre) }}-tab">
@@ -821,25 +813,19 @@
     <div id="preloader"></div>
 
     <!-- Vendor JS Files -->
-    <script src="{{ asset('/assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('/assets/vendor/php-email-form/validate.js') }}"></script>
-    <script src="{{ asset('/assets/vendor/swiper/swiper-bundle.min.js') }}"></script>
-    <script src="{{ asset('/assets/vendor/aos/aos.js') }}"></script>
-    <script src="{{ asset('/assets/vendor/glightbox/js/glightbox.min.js') }}"></script>
-    <script src="{{ asset('/assets/vendor/drift-zoom/Drift.min.js') }}"></script>
-    <script src="{{ asset('/assets/vendor/purecounter/purecounter_vanilla.js') }}"></script>
+    <script src="{{ asset('assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('assets/vendor/php-email-form/validate.js') }}"></script>
+    <script src="{{ asset('assets/vendor/swiper/swiper-bundle.min.js') }}"></script>
+    <script src="{{ asset('assets/vendor/aos/aos.js') }}"></script>
+    <script src="{{ asset('assets/vendor/glightbox/js/glightbox.min.js') }}"></script>
+    <script src="{{ asset('assets/vendor/drift-zoom/Drift.min.js') }}"></script>
+    <script src="{{ asset('assets/vendor/purecounter/purecounter_vanilla.js') }}"></script>
 
 
 
+    @vite(['resources/js/app.js'])
 
-    {{-- Swiper
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> --}}
 
-    {{-- Main JS --}}
-    <script src="{{ asset('assets/js/main.js') }}"></script>
-
-    {{-- App --}}
-    <script src="{{ asset('assets/js/app.js') }}"></script>
 
 
     {{-- Sweet Alert --}}
@@ -853,6 +839,8 @@
         </script>
     @endif
 
+
+    @stack('scripts')
 </body>
 
 </html>

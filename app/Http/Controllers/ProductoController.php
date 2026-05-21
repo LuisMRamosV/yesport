@@ -163,7 +163,7 @@ class ProductoController extends Controller
      */
     public function update(Request $request, $id)
     {
-        
+
         $request->validate([
             'nombre' => 'required|string|max:255',
             'codigo' => 'required|string|max:10|unique:productos,codigo,' . $id,
@@ -281,9 +281,7 @@ class ProductoController extends Controller
 
     public function detalle_producto($id)
     {
-
-        $ajuste = Ajuste::first();
         $producto = Producto::findOrFail($id);
-        return view('web.detalle_producto', compact('ajuste', 'producto'));
+        return view('web.detalle_producto', compact('producto'));
     }
 }

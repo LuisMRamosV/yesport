@@ -26,9 +26,8 @@ class DashboardController extends Controller
     }
 
     public function login()
-    {
-        $ajuste = Ajuste::first();
-        return view('web.login',compact('ajuste'));
+    {        
+        return view('web.login');
     }
 
     public function autenticacion(Request $request)
@@ -53,8 +52,8 @@ class DashboardController extends Controller
 
     public function registro()
     {
-        $ajuste = Ajuste::first();
-        return view('web.registro',compact('ajuste'));
+        
+        return view('web.registro',);
     }
 
     public function crear_cuenta(Request $request)

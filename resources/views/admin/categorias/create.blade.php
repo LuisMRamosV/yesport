@@ -13,7 +13,7 @@
                     <h4>Llene los campos del formulario</h4>
                 </div>
                 <div class="card-body">
-                    <form action="{{ url('admin/categorias/create') }}" method="POST">
+                    <form action="{{ route('admin.categorias.store') }}" method="POST">
                         @csrf
                         <div class="row">
                             <div class="col-md-12">
@@ -88,7 +88,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <a href="{{ url('admin/categorias') }}" class="btn btn-secondary"><i
+                                    <a href="{{ route('admin.categorias.index') }}" class="btn btn-secondary"><i
                                             class="bi bi-x-lg"></i>
                                         Cancelar</a>
                                     <button type="submit" class="btn btn-success"><i class="bi bi-floppy"></i> Crear nueva

@@ -14,7 +14,7 @@
                 <div class="card-header">
                     <div class="d-flex align-items-center justify-content-between">
                         <h4 class="mb-0">Categorías registradas</h4>
-                        <a href="{{ url('admin/categorias/create') }}"><button type="button" class="btn btn-success">
+                        <a href="{{ route('admin.categorias.create') }}"><button type="button" class="btn btn-success">
                                 <i class="bi bi-plus-lg"></i> crear nueva
                             </button>
                         </a>
@@ -60,9 +60,9 @@
                                         {{--Botones de acciones--}}
                                         <td style="text-align: center">
                                             <div class="btn-group btn-group-sm" role="group">
-                                                <a href="{{ url('/admin/categoria/' . $categoria->id) }}"
+                                                <a href="{{ route('admin.categorias.show', $categoria->id) }}"
                                                     class="btn btn-info btn-sm"><i class="bi bi-eye"></i> Ver</a>
-                                                <a href="{{ url('/admin/categoria/' . $categoria->id . '/edit') }}"
+                                                <a href="{{ route('admin.categorias.edit', $categoria->id) }}"
                                                     class="btn btn-primary btn-sm"><i class="bi bi-pencil-fill"></i>
                                                     Editar</a>
                                                 <button type="buttom" class="btn btn-danger btn-sm"
@@ -71,7 +71,7 @@
                                                 </button>
                                             </div>
 
-                                            <form action="{{ url('/admin/categoria/' . $categoria->id) }}" method="POST"
+                                            <form action="{{ route('admin.categorias.destroy', $categoria->id) }}" method="POST"
                                                 id="miFormulario{{ $categoria->id }}" class="d-inline">
                                                 @csrf
                                                 @method('DELETE')

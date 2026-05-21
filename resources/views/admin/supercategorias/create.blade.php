@@ -11,14 +11,15 @@
                     <h4>Llene los campos del formulario</h4>
                 </div>
                 <div class="card-body">
-                    <form action="{{ url('admin/supercategorias/create') }}" method="POST">
+                    {{-- Ruta corregida: apuntando al método store --}}
+                    <form action="{{ route('admin.supercategorias.store') }}" method="POST">
                         @csrf
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label for="nombre">Nombre(*)</label>
                                     <div class="input-group">
-                                        <span class="input-group-text"><i class="bi bi-card-text"></i></i></span>
+                                        <span class="input-group-text"><i class="bi bi-card-text"></i></span>
                                         <input type="text" name="nombre" id="nombre" class="form-control"
                                             value="{{ old('nombre') }}" placeholder="Nombre de la Categoría" maxlength="25"
                                             required>
@@ -34,7 +35,8 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <a href="{{ url('admin/supercategorias') }}" class="btn btn-secondary"><i
+                                    {{-- Botón cancelar corregido al index --}}
+                                    <a href="{{ route('admin.supercategorias.index') }}" class="btn btn-secondary"><i
                                             class="bi bi-x-lg"></i>
                                         Cancelar</a>
                                     <button type="submit" class="btn btn-success"><i class="bi bi-floppy"></i> Crear nueva

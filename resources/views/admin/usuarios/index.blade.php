@@ -14,7 +14,7 @@
                 <div class="card-header">
                     <div class="d-flex align-items-center justify-content-between">
                         <h4 class="mb-0">Usuarios registrados</h4>
-                        <a href="{{ url('admin/usuarios/create') }}"><button type="button" class="btn btn-success">
+                        <a href="{{ route('admin.usuarios.create') }}"><button type="button" class="btn btn-success">
                                 <i class="bi bi-plus-lg"></i> crear nuevo
                             </button>
                         </a>
@@ -24,7 +24,7 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-6">
-                            <form action="{{ url('admin/usuarios') }}" method="GET" class="mt-3">
+                            <form action="{{ route('admin.usuarios.index') }}" method="GET" class="mt-3">
                                 <div class="input-group">
                                     <input type="text" name="buscar" class="form-control"
                                         placeholder="Buscar usuario..." value="{{ $_REQUEST['buscar'] ?? '' }}">
@@ -57,7 +57,7 @@
                                         <td>{{ $usuario->roles->pluck('name')->implode(', ') }}</td>
                                         <td>{{ $usuario->name }}</td>
                                         <td>{{ $usuario->email }}</td>
-                                        <td>
+                                        <td style="text-align: center">
                                             @if ($usuario->estado == 0)
                                                 <span class="badge bg-danger"> Inactivo </span>
                                             @else
@@ -66,12 +66,12 @@
                                         </td>
                                         <td style="text-align: center">
                                             @if ($usuario->estado == 1)
-                                                <a href="{{ url('/admin/usuario/' . $usuario->id) }}"
+                                                <a href="{{ route('admin.usuarios.show', $usuario->id) }}"
                                                     class="btn btn-info btn-sm"><i class="bi bi-eye"></i> Ver</a>
-                                                <a href="{{ url('/admin/usuario/' . $usuario->id . '/edit') }}"
+                                                <a href="{{ route('admin.usuarios.edit', $usuario->id) }}"
                                                     class="btn btn-primary btn-sm"><i class="bi bi-pencil-fill"></i>
                                                     Editar</a>
-                                                <form action="{{ url('/admin/usuario/' . $usuario->id) }}" method="POST"
+                                                <form action="{{ route('admin.usuarios.destroy', $usuario->id) }}" method="POST"
                                                     id="miFormulario{{ $usuario->id }}" class="d-inline">
                                                     @csrf
                                                     @method('DELETE')
@@ -97,7 +97,7 @@
                                                             showCancelButton: true,
                                                             confirmButtonText: "Si, eliminar",
                                                             cancelButtonText: "No, cancelar",
-                                                            reverseButtons: true
+                                                            reverseButtons: false
                                                         }).then((result) => {
                                                             if (result.isConfirmed) {
                                                                 document
@@ -120,7 +120,7 @@
                                                     }
                                                 </script>
                                             @else
-                                                <form action="{{ url('/admin/usuario/' . $usuario->id. '/restaurar') }}" method="POST"
+                                                <form action="{{ route('admin.usuarios.restore', $usuario->id) }}" method="POST"
                                                     id="miFormulario{{ $usuario->id }}" class="d-inline">
                                                     @csrf                                                    
                                                     <button type="buttom" class="btn btn-info btn-sm"
@@ -145,7 +145,7 @@
                                                             showCancelButton: true,
                                                             confirmButtonText: "Restaurar",
                                                             cancelButtonText: "No, cancelar",
-                                                            reverseButtons: true
+                                                            reverseButtons: false
                                                         }).then((result) => {
                                                             if (result.isConfirmed) {
                                                                 document

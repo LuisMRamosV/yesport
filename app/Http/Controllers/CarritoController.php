@@ -20,12 +20,11 @@ class CarritoController extends Controller
                 ->with('mensaje', 'Inicia sesión para ver el carrito')
                 ->with('icono', 'warning');
         }
-
-        $ajuste = Ajuste::first();
+        
         $carritos = Carrito::where('usuario_id', Auth::user()->id)
             ->with('producto.imagenes')
             ->get();
-        return view('web.carritos', compact('carritos', 'ajuste'));
+        return view('web.carritos', compact('carritos'));
     }
 
     /**

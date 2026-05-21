@@ -46,13 +46,18 @@
                             </div>
                         </div>
                     </div>
+                    <hr>
                     <br>
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <a href="{{ url('admin/usuarios') }}" class="btn btn-secondary"><i class="bi bi-x-lg"></i>
+                                <a href="{{ route('admin.usuarios.index') }}" class="btn btn-secondary"><i
+                                        class="bi bi-x-lg"></i>
                                     volver</a>
-
+                                <a href="{{ route('admin.usuarios.edit', $usuario->id) }}"
+                                    class="btn btn-primary">
+                                    <i class="bi bi-pencil"></i> Editar este registro
+                                </a>
                             </div>
                         </div>
                     </div>

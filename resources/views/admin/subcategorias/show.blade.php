@@ -1,49 +1,60 @@
 @extends('layouts.admin')
 
 @section('content')
-    <h1>Categoría: {{ $subcategoria->nombre }}</h1>
-    <hr>
-    {{-- Formulario --}}
-    <div class="row">
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-header">
-                    <h4>Datos registrados</h4>
-                </div>
-                <div class="card-body">
-                    <form action="{{ url('admin/subcategorias/create') }}" method="POST">
-                        @csrf
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="nombre">Nombre</label>
-                                    <p><i class="bi bi-card-text"></i></i> {{ $subcategoria->nombre }}</p>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="nombre">Categoría principal</label>
-                                    <p><i class="bi bi-card-text"></i></i> {{ $subcategoria->superCategoria->nombre }}</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="form-group">
-                                <label for="name">Fecha y hora de registro</label>
-                                <div class="input-group">
-                                    <p><i class="bi bi-clock"></i> {{ $subcategoria->created_at }} </p>
+    <div class="container-fluid">
+        <h1>Subcategoría: {{ $subcategoria->nombre }}</h1>
+        <hr>
 
-                                </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header text-white">
+                        <h4 class="mb-0">Detalles del Registro</h4>
+                    </div>
+                    <hr>
+                    <div class="card-body">
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><strong>Nombre de la Subcategoría</strong></label>
+                                <p class="form-control-plaintext">
+                                    <i class="bi bi-tag text-primary"></i> {{ $subcategoria->nombre }}
+                                </p>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><strong>Supercategoría (Padre)</strong></label>
+                                <p class="form-control-plaintext">
+                                    <i class="bi bi-layers text-primary"></i> {{ $subcategoria->superCategoria->nombre }}
+                                </p>
                             </div>
                         </div>
+
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label"><strong>Fecha y hora de registro</strong></label>
+                                <p class="form-control-plaintext">
+                                    <i class="bi bi-calendar-check text-primary"></i>
+                                    {{ $subcategoria->created_at->format('d/m/Y H:i:s') }}
+                                </p>
+                            </div>
+                        </div>
+
+                        <hr>
+
                         <div class="row">
                             <div class="col-md-12">
-                                <a href="{{ url('admin/supercategorias') }}" class="btn btn-secondary"><i
-                                        class="bi bi-x-lg"></i>
-                                    Volver</a>
+                                <a href="{{ route('admin.supercategorias.index') }}" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left-circle"></i> Volver al listado
+                                </a>
+                                
+                                <a href="{{ route('admin.subcategorias.edit', $subcategoria->id) }}"
+                                    class="btn btn-primary">
+                                    <i class="bi bi-pencil"></i> Editar Datos
+                                </a>
                             </div>
                         </div>
-                    </form>
+                    </div>
                 </div>
             </div>
         </div>

@@ -2,29 +2,20 @@
 
 @section('content')
     {{-- Titulo --}}
-
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="mb-0">
             Datos del producto: "{{ $producto->nombre }}"
-        </h1>
-
-        <a href="{{ url('admin/productos') }}" class="btn btn-secondary">
-            <i class="bi bi-x-lg"></i> Regresar
-        </a>
+        </h1>        
     </div>
-
-
     <hr>
     {{-- Formulario --}}
     <div class="row">
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-
                     <h4>Datos registrados</h4>
                 </div>
                 <div class="card-body">
-
                     @csrf
                     <div class="row">
                         <div class="col-md-3">
@@ -52,7 +43,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="row">
                         <div class="col-md-6">
                             <div class="row">
@@ -81,10 +71,7 @@
                             </div>
                         </div>
                     </div>
-
                     <br>
-
-
                 </div>
             </div>
         </div>
@@ -105,6 +92,19 @@
                                 </div>
                             </div>
                         @endforeach
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <a href="{{ route('admin.productos.index') }}" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left"></i> Volver
+                                </a>
+                                <a href="{{ route('admin.productos.edit', $producto->id) }}" class="btn btn-primary">
+                                    <i class="bi bi-pencil"></i> Editar este producto
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

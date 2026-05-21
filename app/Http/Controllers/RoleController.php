@@ -17,7 +17,7 @@ class RoleController extends Controller
         $roles = Role::paginate(10);
         //return response()->json($roles);
 
-        
+
 
         return view('admin.roles.index', compact('roles'));
     }
@@ -72,8 +72,13 @@ class RoleController extends Controller
     {
         $rol = Role::find($id);
         $user = Auth::user();
+        $role = Role::findOrFail($id);
+        // Bloquear edición de roles críticos
+        if (in_array($role->name, ['SUPER ADMINISTRADOR', 'ADMINISTRADOR'])) {
+            return redirect()->route('admin.roles.index')
+                ->with('mensaje', 'Este rol está protegido y no puede ser editado.');
+        }
 
-        
         return view('admin.roles.edit', compact('rol'));
     }
 
@@ -87,6 +92,12 @@ class RoleController extends Controller
         ]);
         $rol = Role::find($id);
         $rol->name = strtoupper($request->name);
+        $role = Role::findOrFail($id);
+
+        if (in_array($role->name, ['SUPER ADMINISTRADOR', 'ADMINISTRADOR'])) {
+            return redirect()->route('admin.roles.index')
+                ->with('mensaje', 'Acción no permitida para este rol.');
+        }
 
         $rol->save();
         return redirect()->route('admin.roles.index')

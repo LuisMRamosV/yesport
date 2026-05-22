@@ -44,8 +44,8 @@
                                 <li class="nav-item">
                                     <a class="nav-link" id="settings-tab" data-bs-toggle="tab" href="#settings"
                                         role="tab">
-                                        <i class="bi bi-gear-fill text-secondary"></i>
-                                        <span>Configuración</span>
+                                        <i class="bi bi-file-person-fill"></i>
+                                        <span>Perfil</span>
                                     </a>
                                 </li>
                                 <li class="nav-item mt-3">

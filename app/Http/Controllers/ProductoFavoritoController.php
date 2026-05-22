@@ -18,8 +18,9 @@ class ProductoFavoritoController extends Controller
             return redirect()->route('web.login')
                 ->with('mensaje', 'Inicia sesión para ver tus favoritos')
                 ->with('icono', 'warning');
-        }        
-        $productos_favoritos = ProductoFavorito::where('usuario_id', Auth::id())
+        }
+        $productos_favoritos = ProductoFavorito::query()
+            ->where('usuario_id', Auth::id())
             ->with('producto.imagenes')
             ->get();
 
@@ -40,13 +41,23 @@ class ProductoFavoritoController extends Controller
      */
     public function store(Request $request)
     {
+
+        // 1. Si es un invitado tratando de agregar a favoritos desde el producto
+        if (Auth::guest()) {
+            return redirect()->route('web.login')
+                ->with('mensaje', 'Inicia sesión para agregar a favoritos')
+                ->with('icono', 'warning');
+        }
+
+        // 2. Lógica existente para usuarios logueados que guarda el favorito
         //return response()->json($request->all());
         $request->validate([
             'producto_id' => 'required|exists:productos,id'
 
         ]);
 
-        if ($productoFavorito = ProductoFavorito::where('usuario_id', Auth::user()->id)
+        if ($productoFavorito = ProductoFavorito::query()
+            ->where('usuario_id', Auth::user()->id)
             ->where('producto_id', $request->producto_id)
             ->first()
         ) {
@@ -97,7 +108,7 @@ class ProductoFavoritoController extends Controller
 
     public function destroy($id)
     {
-        $productoFavorito = ProductoFavorito::find($id);
+        $productoFavorito = ProductoFavorito::query()->find($id);
 
         if (!$productoFavorito) {
             return redirect()->back()

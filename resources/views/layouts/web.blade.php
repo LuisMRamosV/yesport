@@ -93,7 +93,8 @@
 
                                 </div>
                                 <div class="dropdown-body">
-                                    <a class="dropdown-item d-flex align-items-center" href="account.html">
+                                    <a class="dropdown-item d-flex align-items-center"
+                                        href="{{ url('/favoritos#settings') }}">
                                         <i class="bi bi-person-circle me-2"></i>
                                         <span>Mi perfil</span>
                                     </a>

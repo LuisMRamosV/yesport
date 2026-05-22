@@ -75,8 +75,11 @@ Route::controller(DashboardController::class)->group(function () {
 Route::get('/producto/{id}', [ProductoController::class, 'detalle_producto'])->name('web.detalle_producto');
 
 // Favoritos
-Route::resource('favoritos', ProductoFavoritoController::class)->names('web.favoritos')->only(['index', 'store', 'destroy']);
-
+Route::controller(ProductoFavoritoController::class)->group(function () {
+    Route::get('/favoritos', 'index')->name('web.favoritos.index');
+    Route::post('/favoritos', 'store')->name('web.favoritos.store');
+    Route::delete('/favoritos/{favorito}', 'destroy')->name('web.favoritos.destroy');
+});
 // Carrito
 Route::controller(CarritoController::class)->prefix('carrito')->name('web.carrito.')->group(function () {
     Route::get('/', 'index')->name('index');
@@ -99,11 +102,6 @@ Route::middleware(['auth'])->group(function () {
 
         Route::delete('/cuenta/eliminar', 'destroy_cliente')->name('web.account.delete');
     });
-
-    // Favoritos (Solo store y destroy, ya que el index lo maneja ConfiguracionController)
-    Route::resource('favoritos', ProductoFavoritoController::class)
-        ->names('web.favoritos')
-        ->only(['store', 'destroy']);
 });
 
 // --- FALLBACK ---

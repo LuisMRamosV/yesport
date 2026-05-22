@@ -20,7 +20,7 @@ class CarritoController extends Controller
                 ->with('mensaje', 'Inicia sesión para ver el carrito')
                 ->with('icono', 'warning');
         }
-        
+
         $carritos = Carrito::where('usuario_id', Auth::user()->id)
             ->with('producto.imagenes')
             ->get();
@@ -40,30 +40,42 @@ class CarritoController extends Controller
      */
     public function store(Request $request)
     {
-        //return response()->json($request->all());
+        // 1. Si el usuario es un invitado, interceptamos la petición y mandamos la alerta
+        if (Auth::guest()) {
+            return redirect()->route('web.login')
+                ->with('mensaje', 'Inicia sesión para agregar productos al carrito')
+                ->with('icono', 'warning');
+        }
 
-        request()->validate([
+        // 2. Validación estricta de los datos que vienen del formulario
+        $request->validate([
             'producto_id' => 'required|exists:productos,id',
-            'cantidad' => 'required|integer|min:1',
+            'cantidad'    => 'required|integer|min:1',
         ]);
 
-        $carrito_existe = Carrito::Where('usuario_id', Auth::user()->id)
+        // 3. Buscamos si el producto ya existe en el carrito del usuario logueado
+        // (Usamos query() para que tu VS Code no te pinte líneas rojas de advertencia)
+        $carrito_existe = Carrito::query()
+            ->where('usuario_id', Auth::id())
             ->where('producto_id', $request->producto_id)
             ->first();
 
         if ($carrito_existe) {
+            // Si ya existe, sumamos la cantidad solicitada
             $carrito_existe->cantidad += $request->cantidad;
             $carrito_existe->save();
         } else {
-            Carrito::create([
-                'usuario_id' => Auth::user()->id,
+            // Si no existe, creamos el registro desde cero
+            Carrito::query()->create([
+                'usuario_id'  => Auth::id(),
                 'producto_id' => $request->producto_id,
-                'cantidad' => $request->cantidad
+                'cantidad'    => $request->cantidad,
             ]);
         }
 
-        return redirect()->route('web.carrito.index')
-            ->with('mensaje', 'Producto agregado')
+        // 4. Redirección de éxito para cuando el usuario sí está logueado
+        return redirect()->back()
+            ->with('mensaje', 'Producto agregado al carrito con éxito')
             ->with('icono', 'success');
     }
 

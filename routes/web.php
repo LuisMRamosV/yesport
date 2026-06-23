@@ -1,9 +1,14 @@
 <?php
 
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\{
+    Auth
+};
+use Illuminate\Support\Facades\{
+    Route
+};
 use App\Http\Controllers\{
     AdminController,
+    AdminOrdenController,
     AjusteController,
     RoleController,
     UsuarioController,
@@ -16,6 +21,7 @@ use App\Http\Controllers\{
     ProductoFavoritoController,
     CarritoController,
     ConfiguracionController,
+    OrdenController,
     TiendaController
 };
 // --- RUTA RAIZ ---
@@ -53,6 +59,17 @@ Route::middleware(['auth', 'role:SUPER ADMINISTRADOR|ADMINISTRADOR'])->prefix('a
         Route::delete('/producto/imagenes/eliminar', 'eliminarImagenesMasivo')->name('productos.imagenes.eliminarMasivo');
     });
     Route::resource('productos', ProductoController::class);
+
+    // Rutas de creación rápida mediante AJAX (Corregidas)
+    Route::post('/colores/rapido', [ProductoController::class, 'storeColorRapido'])->name('colores.rapido');
+    Route::post('/tallas/rapido', [ProductoController::class, 'storeTallaRapido'])->name('tallas.rapido');
+
+    // --- NUEVO: Grupo para Órdenes ---
+    Route::prefix('ordenes')->name('ordenes.')->group(function () {
+        Route::get('/', [AdminOrdenController::class, 'index'])->name('index');
+        Route::get('/{id}', [AdminOrdenController::class, 'show'])->name('show');
+        Route::put('/{id}/status', [AdminOrdenController::class, 'updateStatus'])->name('updateStatus');
+    });
 });
 
 // --- ZONA WEB PÚBLICA / CLIENTE ---
@@ -97,11 +114,23 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/cuenta/configuracion', 'index')->name('web.configuracion');
         Route::put('/usuario/perfil/update', 'update_perfil')->name('web.update');
 
-        // Esta es la que resuelve el error BadMethodCallException
         Route::put('/usuario/seguridad/update', 'update_password')->name('web.password.update');
 
         Route::delete('/cuenta/eliminar', 'destroy_cliente')->name('web.account.delete');
     });
+
+
+    // Vista del historial de pedidos del cliente (a donde redirige el store)
+    Route::get('/mis-ordenes', function () {
+        return redirect()->route('web.favoritos.index')->with('tab', 'pedidos');
+    });
+
+    // 1. Ruta para renderizar la vista de Checkout (Muestra el formulario y resumen)
+    // Nota: Usamos CarritoController asumiendo que ahí colocarás el método que prepara los datos
+    Route::get('/checkout', [CarritoController::class, 'checkout'])->name('web.checkout');
+
+    // Ruta que procesa el formulario de Checkout y descuenta el stock
+    Route::post('/ordenes/procesar', [OrdenController::class, 'store'])->name('web.orden.store');
 });
 
 // --- FALLBACK ---

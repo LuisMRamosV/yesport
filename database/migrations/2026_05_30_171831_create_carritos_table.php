@@ -11,13 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('detalle_ordens', function (Blueprint $table) {
+        Schema::create('carritos', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('orden_id')->constrained('ordens')->onDelete('cascade');
+            $table->foreignId('usuario_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('producto_id')->constrained('productos')->onDelete('cascade');
+            $table->foreignId('color_id')->nullable()->constrained('colores')->onDelete('cascade');
+            $table->foreignId('talla_id')->nullable()->constrained('tallas')->onDelete('cascade');
             $table->integer('cantidad');
-            $table->decimal('precio', 10, 2);
 
             $table->timestamps();
         });
@@ -28,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('detalle_ordens');
+        Schema::dropIfExists('carritos');
     }
 };

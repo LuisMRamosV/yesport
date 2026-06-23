@@ -83,4 +83,8 @@ class Producto extends Model
 
         return $this->hasMany(DetalleOrden::class, 'producto_id');
     }
+    public function variaciones()
+    {
+        return $this->hasMany(ProductoVariacion::class, 'producto_id');
+    }
 }

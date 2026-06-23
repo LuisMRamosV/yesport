@@ -638,7 +638,11 @@
                         </li><!-- End Products Mega Menu 2 -->
 
                         @role('SUPER ADMINISTRADOR|ADMINISTRADOR')
-                            <li><a href="{{ url('/admin') }}">Panel admin</a></li>
+                            <li>
+                                <a href="{{ url('/admin') }}" target="_blank" rel="noopener noreferrer">
+                                    Panel admin
+                                </a>
+                            </li>
                         @endrole
 
                     </ul>

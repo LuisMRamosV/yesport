@@ -31,6 +31,9 @@ class Carrito extends Model
     protected $fillable = [
         'usuario_id',
         'producto_id',
+        'talla_id',
+        'color_id',
+
         'cantidad',
     ];
 
@@ -41,5 +44,16 @@ class Carrito extends Model
     public function producto()
     {
         return $this->belongsTo(Producto::class, 'producto_id');
+    }
+    //Permite acceder a $carrito->color
+    public function color()
+    {
+        return $this->belongsTo(Color::class, 'color_id');
+    }
+
+    //Permite acceder a $carrito->talla
+    public function talla()
+    {
+        return $this->belongsTo(Talla::class, 'talla_id');
     }
 }

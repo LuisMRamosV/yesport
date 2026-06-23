@@ -11,16 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('ordens', function (Blueprint $table) {
+        Schema::create('tallas', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('usuario_id')->constrained('users')->onDelete('cascade');
-            $table->decimal('total', 10, 2);
-            $table->string('divisa');
-            $table->string('estado_orden');
-            $table->string('direccion_envio');
-            
-            
+            $table->string('nombre'); // Ej: "S", "M", "L", "XL"
             $table->timestamps();
         });
     }
@@ -30,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('ordens');
+        Schema::dropIfExists('tallas');
     }
 };

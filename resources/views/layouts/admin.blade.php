@@ -125,6 +125,13 @@
                                 <span>Producto</span>
                             </a>
                         </li>
+                        <!-- Ordenes -->
+                        <li class="sidebar-item {{ request()->is('admin/ordenes*') ? 'active' : '' }} ">
+                            <a href="{{ url('/admin/ordenes') }}" class='sidebar-link'>
+                                <i class="bi bi-truck"></i>
+                                <span>Órdenes</span>
+                            </a>
+                        </li>
 
                         <!-- ajustes -->
                         <li class="sidebar-title">Ajustes</li>
@@ -215,6 +222,7 @@
     @endif
 
     @yield('scripts')
+    @stack('scripts')
 
 </body>
 

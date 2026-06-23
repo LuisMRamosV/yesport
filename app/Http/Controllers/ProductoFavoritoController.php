@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ajuste;
-use App\Models\ProductoFavorito;
+use App\Models\{
+    Orden,
+    ProductoFavorito
+};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -16,16 +19,28 @@ class ProductoFavoritoController extends Controller
     {
         if (Auth::guest()) {
             return redirect()->route('web.login')
-                ->with('mensaje', 'Inicia sesión para ver tus favoritos')
+                ->with('mensaje', 'Inicia sesión para ver tu cuenta')
                 ->with('icono', 'warning');
         }
+
+        // 1. OBTENER EL USUARIO AUTENTICADO
+        $user_auth = Auth::user();
+
+        // 2. Lógica existente para los favoritos
         $productos_favoritos = ProductoFavorito::query()
-            ->where('usuario_id', Auth::id())
+            ->where('usuario_id', $user_auth->id)
             ->with('producto.imagenes')
             ->get();
 
-        // Solo pasas lo que es específico de esta vista
-        return view('web.favoritos', compact('productos_favoritos'));
+            
+        // 3. NUEVA CONSULTA OPTIMIZADA: Traemos las órdenes cargando sus relaciones
+        $ordenes = Orden::where('usuario_id', $user_auth->id)
+            ->with(['detalles.producto'])
+            ->orderBy('created_at', 'desc')
+            ->paginate(10);
+
+        // 4. Retornamos incluyendo 'user_auth' en el compact para que la vista tenga sus datos
+        return view('web.favoritos', compact('productos_favoritos', 'ordenes', 'user_auth'));
     }
 
     /**
@@ -53,7 +68,6 @@ class ProductoFavoritoController extends Controller
         //return response()->json($request->all());
         $request->validate([
             'producto_id' => 'required|exists:productos,id'
-
         ]);
 
         if ($productoFavorito = ProductoFavorito::query()
@@ -105,7 +119,6 @@ class ProductoFavoritoController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-
     public function destroy($id)
     {
         $productoFavorito = ProductoFavorito::query()->find($id);
